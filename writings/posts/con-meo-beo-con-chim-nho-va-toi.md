@@ -59,7 +59,7 @@ Xin hãy ngừng gọi
 
 Tiếng bước chân chậm rãi
 
-Tiếng thở đều đặn mỗi lục một gần
+Tiếng thở đều đặn mỗi lúc một gần
 
 Lòng bàn tay tôi xoáy sâu 
 
