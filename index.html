@@ -441,6 +441,81 @@ a[href]:hover{font-weight:bold}
 }
 .hero-date{display:block;margin-top:6px;text-align:right;font-family:monospace;font-size:9px}
 
+/* =========================================================
+   CHROME DINO — HERO WINDOW MINIMIZED GAME
+========================================================= */
+.hero-window{position:relative}
+.dino-game{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  padding:48px 18px 16px;
+  border:3px solid var(--blue);
+  background:var(--paper);
+  color:var(--blue);
+  visibility:hidden;
+  pointer-events:none;
+}
+.hero-window.window-dismissed .dino-game{
+  visibility:visible;
+  pointer-events:auto;
+}
+.dino-game-heading{
+  width:min(680px,100%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font-family:monospace;
+  font-size:11px;
+  line-height:1.4;
+  font-weight:bold;
+}
+.dino-game-score{white-space:nowrap;font-variant-numeric:tabular-nums}
+.dino-game-canvas-wrap{
+  width:min(680px,100%);
+  border:2px solid var(--blue);
+  background:#f5ecd7;
+  overflow:hidden;
+}
+#dinoGameCanvas{
+  display:block;
+  width:100%;
+  height:clamp(105px,18vw,165px);
+  image-rendering:pixelated;
+  touch-action:manipulation;
+}
+.dino-game-hint{
+  min-height:16px;
+  font-family:monospace;
+  font-size:9px;
+  line-height:1.5;
+  text-align:center;
+  font-weight:bold;
+}
+.dino-game-restart{
+  padding:5px 10px;
+  border:2px solid var(--blue);
+  background:var(--orange);
+  color:var(--white);
+  font-family:monospace;
+  font-size:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.dino-game-restart:active{transform:translate(1px,1px)}
+@media(max-width:600px){
+  .dino-game{padding:48px 10px 12px;gap:8px}
+  .dino-game-heading{font-size:9px}
+  #dinoGameCanvas{height:clamp(100px,24vw,145px)}
+  .dino-game-hint{font-size:8px}
+}
+
 .archive-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .archive-window{min-width:0}
 .archive-list{padding:7px 11px}
@@ -1096,6 +1171,18 @@ a[href]:hover{font-weight:bold}
       “Có những ngày chẳng có gì đặc biệt, nhưng tôi vẫn muốn nhớ về nó.”
       <span class="hero-date">22.09.2026</span>
     </div>
+  </div>
+
+  <div class="dino-game" id="dinoGame" aria-label="Chrome Dino mini game">
+    <div class="dino-game-heading">
+      <span>CHROME DINO // OFFLINE RUNNER</span>
+      <span class="dino-game-score" id="dinoGameScore">00000</span>
+    </div>
+    <div class="dino-game-canvas-wrap">
+      <canvas id="dinoGameCanvas" width="680" height="165" aria-label="Dinosaur running game"></canvas>
+    </div>
+    <div class="dino-game-hint" id="dinoGameHint">SPACE / ↑ / TAP TO JUMP</div>
+    <button class="dino-game-restart" id="dinoGameRestart" type="button" hidden>PLAY AGAIN</button>
   </div>
 
 </section>
@@ -3471,6 +3558,268 @@ if(easterEggClose){
   );
 }
 
+
+/* =========================================================
+   CHROME DINO GAME
+   Runs in the hero window's reserved space while minimized.
+========================================================= */
+const heroWindow = document.querySelector(".hero-window");
+const dinoGame = document.getElementById("dinoGame");
+const dinoCanvas = document.getElementById("dinoGameCanvas");
+const dinoContext = dinoCanvas ? dinoCanvas.getContext("2d") : null;
+const dinoScoreLabel = document.getElementById("dinoGameScore");
+const dinoHint = document.getElementById("dinoGameHint");
+const dinoRestartButton = document.getElementById("dinoGameRestart");
+
+const dinoState = {
+  active:false,
+  running:false,
+  gameOver:false,
+  frame:0,
+  score:0,
+  speed:4,
+  dinosaur:{x:54,y:0,width:24,height:29,velocityY:0,jumping:false},
+  obstacles:[],
+  groundOffset:0,
+  lastTime:0,
+  animationFrame:0
+};
+
+function drawDinoScene(){
+  if(!dinoContext || !dinoCanvas) return;
+
+  const ctx=dinoContext;
+  const width=dinoCanvas.width;
+  const height=dinoCanvas.height;
+  const groundY=height-25;
+  const ink="#15172f";
+  const paper="#f5ecd7";
+
+  ctx.clearRect(0,0,width,height);
+  ctx.fillStyle=paper;
+  ctx.fillRect(0,0,width,height);
+
+  // Ground and repeating pixel marks.
+  ctx.fillStyle=ink;
+  ctx.fillRect(0,groundY,width,2);
+  for(let x=-(dinoState.groundOffset%28);x<width;x+=28){
+    ctx.fillRect(x,groundY+7,9,2);
+  }
+
+  // Small distant clouds.
+  const cloudShift=(dinoState.frame*0.35)%width;
+  [150,390,590].forEach((base,index)=>{
+    const x=(base-cloudShift*(index%2?0.65:1)+width)%width;
+    const y=22+(index%2)*13;
+    ctx.fillRect(x,y,22,3);
+    ctx.fillRect(x+5,y-4,10,4);
+    ctx.fillRect(x+15,y-2,9,3);
+  });
+
+  // Dinosaur silhouette, alternating leg positions while running.
+  const d=dinoState.dinosaur;
+  const dx=Math.round(d.x);
+  const dy=Math.round(d.y);
+  ctx.fillStyle=ink;
+  ctx.fillRect(dx+5,dy+8,13,15);
+  ctx.fillRect(dx+12,dy+2,11,10);
+  ctx.fillRect(dx+20,dy+6,8,5);
+  ctx.fillRect(dx+22,dy+3,2,2);
+  ctx.fillRect(dx+2,dy+13,5,4);
+  ctx.fillRect(dx+8,dy+21,4,5);
+  ctx.fillRect(dx+16,dy+21,4,5);
+  ctx.fillRect(dx+6,dy+25,7,3);
+  ctx.fillRect(dx+15,dy+25,7,3);
+  ctx.fillStyle=paper;
+  ctx.fillRect(dx+20,dy+5,2,2);
+
+  // Cacti.
+  dinoState.obstacles.forEach(obstacle=>{
+    ctx.fillStyle=ink;
+    ctx.fillRect(obstacle.x,groundY-obstacle.height,7,obstacle.height);
+    ctx.fillRect(obstacle.x-4,groundY-obstacle.height+8,4,3);
+    ctx.fillRect(obstacle.x-4,groundY-obstacle.height+5,3,6);
+    ctx.fillRect(obstacle.x+7,groundY-obstacle.height+13,4,3);
+    ctx.fillRect(obstacle.x+8,groundY-obstacle.height+10,3,6);
+  });
+
+  if(!dinoState.running && !dinoState.gameOver){
+    ctx.fillStyle=ink;
+    ctx.font="bold 11px monospace";
+    ctx.textAlign="center";
+    ctx.fillText("PRESS SPACE OR TAP",width/2,groundY-24);
+  }
+
+  if(dinoState.gameOver){
+    ctx.fillStyle=ink;
+    ctx.font="bold 17px monospace";
+    ctx.textAlign="center";
+    ctx.fillText("GAME OVER",width/2,groundY-22);
+  }
+}
+
+function updateDinoScore(){
+  if(dinoScoreLabel){
+    dinoScoreLabel.textContent=String(Math.floor(dinoState.score)).padStart(5,"0");
+  }
+}
+
+function resetDinoGame(){
+  dinoState.running=false;
+  dinoState.gameOver=false;
+  dinoState.frame=0;
+  dinoState.score=0;
+  dinoState.speed=4;
+  dinoState.dinosaur.y=dinoCanvas ? dinoCanvas.height-25-29 : 111;
+  dinoState.dinosaur.velocityY=0;
+  dinoState.dinosaur.jumping=false;
+  dinoState.obstacles=[];
+  dinoState.groundOffset=0;
+  if(dinoHint) dinoHint.textContent="SPACE / ↑ / TAP TO JUMP";
+  if(dinoRestartButton) dinoRestartButton.hidden=true;
+  updateDinoScore();
+  drawDinoScene();
+}
+
+function dinoJump(){
+  if(!dinoState.active) return;
+
+  if(dinoState.gameOver){
+    resetDinoGame();
+    dinoState.running=true;
+  }
+
+  if(!dinoState.running){
+    dinoState.running=true;
+  }
+
+  if(!dinoState.dinosaur.jumping){
+    dinoState.dinosaur.velocityY=-10.5;
+    dinoState.dinosaur.jumping=true;
+  }
+}
+
+function dinoCollision(a,b){
+  return (
+    a.x+17>b.x+2 &&
+    a.x+5<b.x+b.width-2 &&
+    a.y+5<b.y+b.height &&
+    a.y+a.height-2>b.y+2
+  );
+}
+
+function dinoTick(timestamp){
+  if(!dinoState.active || !dinoContext) return;
+
+  const delta=dinoState.lastTime
+    ? Math.min((timestamp-dinoState.lastTime)/16.67,2)
+    : 1;
+  dinoState.lastTime=timestamp;
+
+  if(dinoState.running && !dinoState.gameOver){
+    const d=dinoState.dinosaur;
+    const groundY=dinoCanvas.height-25;
+
+    d.y+=d.velocityY*delta;
+    d.velocityY+=0.58*delta;
+
+    if(d.y>=groundY-d.height){
+      d.y=groundY-d.height;
+      d.velocityY=0;
+      d.jumping=false;
+    }
+
+    dinoState.frame+=delta;
+    dinoState.score+=0.12*delta*dinoState.speed;
+    dinoState.speed=Math.min(8,dinoState.speed+0.0008*delta);
+    dinoState.groundOffset+=dinoState.speed*delta;
+
+    if(
+      !dinoState.obstacles.length ||
+      dinoState.obstacles[dinoState.obstacles.length-1].x<dinoCanvas.width-190
+    ){
+      if(Math.random()<0.035*delta){
+        const obstacleHeight=18+Math.floor(Math.random()*13);
+        dinoState.obstacles.push({
+          x:dinoCanvas.width+8,
+          y:groundY-obstacleHeight,
+          width:11,
+          height:obstacleHeight
+        });
+      }
+    }
+
+    dinoState.obstacles.forEach(obstacle=>{
+      obstacle.x-=dinoState.speed*delta;
+      if(dinoCollision(
+        {x:d.x,y:d.y,width:d.width,height:d.height},
+        obstacle
+      )){
+        dinoState.gameOver=true;
+        dinoState.running=false;
+        if(dinoHint) dinoHint.textContent="RUN ENDED. TRY AGAIN.";
+        if(dinoRestartButton) dinoRestartButton.hidden=false;
+      }
+    });
+
+    dinoState.obstacles=dinoState.obstacles.filter(
+      obstacle=>obstacle.x+obstacle.width>-5
+    );
+
+    updateDinoScore();
+  }
+
+  drawDinoScene();
+  dinoState.animationFrame=window.requestAnimationFrame(dinoTick);
+}
+
+function setDinoGameActive(active){
+  if(!dinoGame || !dinoCanvas) return;
+
+  dinoState.active=Boolean(active);
+
+  if(dinoState.active){
+    if(!dinoState.animationFrame){
+      dinoState.lastTime=0;
+      dinoState.animationFrame=window.requestAnimationFrame(dinoTick);
+    }
+  }else if(dinoState.animationFrame){
+    window.cancelAnimationFrame(dinoState.animationFrame);
+    dinoState.animationFrame=0;
+    dinoState.lastTime=0;
+  }
+
+  drawDinoScene();
+}
+
+if(dinoCanvas){
+  resetDinoGame();
+
+  dinoGame.addEventListener("pointerdown",event=>{
+    if(event.target===dinoRestartButton) return;
+    event.preventDefault();
+    dinoJump();
+  });
+
+  document.addEventListener("keydown",event=>{
+    if(!dinoState.active) return;
+    if(
+      event.code==="Space" ||
+      event.code==="ArrowUp"
+    ){
+      event.preventDefault();
+      dinoJump();
+    }
+  });
+
+  if(dinoRestartButton){
+    dinoRestartButton.addEventListener("click",()=>{
+      resetDinoGame();
+      dinoState.running=true;
+    });
+  }
+}
+
 /* =========================================================
    WINDOW CONTROLS
 ========================================================= */
@@ -3506,6 +3855,10 @@ function ensureInlineRestoreButton(windowElement){
 function restoreArchiveWindow(windowElement){
   if(!windowElement){
     return;
+  }
+
+  if(windowElement===heroWindow){
+    setDinoGameActive(false);
   }
 
   const restoreButton =
@@ -3563,6 +3916,10 @@ function dismissArchiveWindow(windowElement,action="minimize"){
     );
     windowElement.classList.add("window-dismissed");
     restoreButton.hidden = false;
+
+    if(windowElement===heroWindow){
+      setDinoGameActive(true);
+    }
   },250);
 }
 
