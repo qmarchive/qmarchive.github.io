@@ -134,14 +134,16 @@ body::before{
 /* WINDOW CONTROLS — MINIMIZE / MAXIMIZE / CLOSE */
 .window.window-maximized{
   position:fixed;
-  inset:12px;
-  z-index:10001;
-  width:auto;
-  height:auto;
+  top:50%;
+  left:50%;
+  width:min(900px,calc(100vw - 48px));
   max-width:none;
-  max-height:none;
+  max-height:82vh;
+  height:auto;
   margin:0;
   overflow:auto;
+  z-index:10001;
+  transform:translate(-50%,-50%);
   box-shadow:8px 8px 0 var(--blue);
 }
 .window.window-maximized .window-titlebar{
@@ -158,36 +160,26 @@ body::before{
 .window.window-closing{
   animation:windowClose .22s ease-in forwards;
 }
-.window.window-showing{
-  animation:windowShow .22s ease-out both;
+.window.window-dismissed{
+  position:relative;
+  background:transparent;
+  border-color:transparent;
+  box-shadow:none;
+  overflow:visible;
 }
-@keyframes windowMinimize{
-  to{opacity:0;transform:translateY(90px) scale(.88)}
+.window.window-dismissed > *:not(.window-inline-restore){
+  visibility:hidden;
 }
-@keyframes windowClose{
-  to{opacity:0;transform:scale(.94)}
-}
-@keyframes windowShow{
-  from{opacity:0;transform:translateY(18px) scale(.97)}
-  to{opacity:1;transform:translateY(0) scale(1)}
-}
-.window-restore-dock{
-  position:fixed;
-  left:12px;
-  bottom:78px;
-  z-index:10002;
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  max-width:min(520px,calc(100% - 24px));
-  pointer-events:none;
-}
-.window-restore-item{
+.window-inline-restore{
+  position:absolute;
+  top:6px;
+  left:6px;
+  z-index:5;
   display:flex;
   align-items:center;
-  gap:7px;
-  min-height:30px;
-  padding:4px 7px;
+  gap:6px;
+  min-height:28px;
+  padding:4px 8px;
   border:2px solid var(--blue);
   background:var(--paper);
   box-shadow:3px 3px 0 var(--blue);
@@ -195,35 +187,42 @@ body::before{
   font-family:monospace;
   font-size:10px;
   font-weight:bold;
-  pointer-events:auto;
   cursor:pointer;
-  animation:windowShow .18s ease-out both;
 }
-.window-restore-item:hover{
+.window-inline-restore:hover{
   background:var(--orange);
   color:var(--white);
 }
-.window-restore-item:active{
+.window-inline-restore:active{
   transform:translate(1px,1px);
   box-shadow:1px 1px 0 var(--blue);
 }
-.window-restore-item[hidden]{
+.window-inline-restore[hidden]{
   display:none;
+}
+.window.window-showing{
+  animation:windowShow .22s ease-out both;
+}
+@keyframes windowMinimize{
+  to{opacity:0;transform:translateY(45px) scale(.94)}
+}
+@keyframes windowClose{
+  to{opacity:0;transform:translateY(45px) scale(.96)}
+}
+@keyframes windowShow{
+  from{opacity:0;transform:translateY(18px) scale(.97)}
+  to{opacity:1;transform:translateY(0) scale(1)}
 }
 @media(max-width:600px){
   .window.window-maximized{
-    inset:6px;
+    width:calc(100vw - 24px);
+    max-height:84vh;
   }
-  .window-restore-dock{
-    left:7px;
-    bottom:72px;
-    max-width:calc(100% - 14px);
-    gap:5px;
-  }
-  .window-restore-item{
-    min-height:28px;
+  .window-inline-restore{
+    top:5px;
+    left:5px;
+    min-height:26px;
     font-size:9px;
-    padding:4px 6px;
   }
 }
 a[href]:hover{font-weight:bold}
@@ -1313,7 +1312,6 @@ a[href]:hover{font-weight:bold}
 
 </div>
 
-<div class="window-restore-dock" id="windowRestoreDock" aria-live="polite"></div>
 
 <div class="browser-loading" id="browserLoading">
   <div class="browser-loading-window">
@@ -3477,11 +3475,6 @@ if(easterEggClose){
    WINDOW CONTROLS
 ========================================================= */
 
-const windowRestoreDock =
-  document.getElementById("windowRestoreDock");
-
-const windowRestoreEntries = new Map();
-
 function getWindowTitle(windowElement){
   const title =
     windowElement.querySelector(".window-title");
@@ -3491,39 +3484,23 @@ function getWindowTitle(windowElement){
     : "QM ARCHIVE WINDOW";
 }
 
-function createWindowRestoreItem(windowElement){
-  if(!windowRestoreDock){
-    return;
+function ensureInlineRestoreButton(windowElement){
+  let button =
+    windowElement.querySelector(".window-inline-restore");
+
+  if(!button){
+    button = document.createElement("button");
+    button.type = "button";
+    button.className = "window-inline-restore";
+    button.hidden = true;
+    button.addEventListener("click",()=>{
+      restoreArchiveWindow(windowElement);
+    });
+    windowElement.appendChild(button);
   }
 
-  const existing =
-    windowRestoreEntries.get(windowElement);
-
-  if(existing){
-    existing.hidden = false;
-    return;
-  }
-
-  const item = document.createElement("button");
-  item.type = "button";
-  item.className = "window-restore-item";
-  item.textContent = "↗ " + getWindowTitle(windowElement);
-  item.addEventListener("click",()=>{
-    restoreArchiveWindow(windowElement);
-  });
-
-  windowRestoreDock.appendChild(item);
-  windowRestoreEntries.set(windowElement,item);
-}
-
-function removeWindowRestoreItem(windowElement){
-  const item =
-    windowRestoreEntries.get(windowElement);
-
-  if(item){
-    item.remove();
-    windowRestoreEntries.delete(windowElement);
-  }
+  button.textContent = "↗ RESTORE " + getWindowTitle(windowElement);
+  return button;
 }
 
 function restoreArchiveWindow(windowElement){
@@ -3531,15 +3508,20 @@ function restoreArchiveWindow(windowElement){
     return;
   }
 
-  windowElement.hidden = false;
+  const restoreButton =
+    windowElement.querySelector(".window-inline-restore");
+
   windowElement.classList.remove(
     "window-hiding",
     "window-minimizing",
     "window-closing",
+    "window-dismissed",
     "window-maximized"
   );
 
-  removeWindowRestoreItem(windowElement);
+  if(restoreButton){
+    restoreButton.hidden = true;
+  }
 
   void windowElement.offsetWidth;
   windowElement.classList.add("window-showing");
@@ -3558,8 +3540,14 @@ function dismissArchiveWindow(windowElement,action="minimize"){
     "window-maximized",
     "window-showing",
     "window-minimizing",
-    "window-closing"
+    "window-closing",
+    "window-dismissed"
   );
+
+  const restoreButton =
+    ensureInlineRestoreButton(windowElement);
+
+  restoreButton.hidden = true;
   windowElement.classList.add("window-hiding");
   windowElement.classList.add(
     action === "close"
@@ -3567,25 +3555,20 @@ function dismissArchiveWindow(windowElement,action="minimize"){
       : "window-minimizing"
   );
 
-  createWindowRestoreItem(windowElement);
-
   window.setTimeout(()=>{
     windowElement.classList.remove(
       "window-hiding",
       "window-minimizing",
       "window-closing"
     );
-    windowElement.hidden = true;
+    windowElement.classList.add("window-dismissed");
+    restoreButton.hidden = false;
   },250);
 }
 
 function toggleMaximizeArchiveWindow(windowElement){
   if(!windowElement){
     return;
-  }
-
-  if(windowElement.hidden){
-    restoreArchiveWindow(windowElement);
   }
 
   windowElement.classList.remove("window-showing");
