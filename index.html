@@ -687,6 +687,92 @@ a[href]:hover{font-weight:bold}
 .portrait-image:hover + .portrait-caption{display:block}
 
 /* =========================================================
+   3D PINBALL — LOCATION WINDOW MINIMIZED GAME
+========================================================= */
+.location-window{position:relative}
+.pinball-game{
+  position:absolute;
+  inset:0;
+  z-index:4;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  padding:42px 9px 9px;
+  border:3px solid var(--blue);
+  background:var(--paper);
+  color:var(--blue);
+  visibility:hidden;
+  pointer-events:none;
+}
+.location-window.window-dismissed .pinball-game{
+  visibility:visible;
+  pointer-events:auto;
+}
+.pinball-heading{
+  width:min(270px,100%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  font-family:monospace;
+  font-size:9px;
+  line-height:1.3;
+  font-weight:bold;
+}
+.pinball-score,.pinball-balls{white-space:nowrap;font-variant-numeric:tabular-nums}
+.pinball-table-wrap{
+  width:min(270px,100%);
+  min-height:0;
+  border:3px ridge #8d876f;
+  background:#111b36;
+  overflow:hidden;
+}
+#pinballCanvas{
+  display:block;
+  width:100%;
+  height:clamp(145px,22vw,225px);
+  touch-action:none;
+  user-select:none;
+}
+.pinball-controls{
+  width:min(270px,100%);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+.pinball-control{
+  min-width:0;
+  padding:5px 8px;
+  border:2px solid var(--blue);
+  background:var(--orange);
+  color:var(--white);
+  font-family:monospace;
+  font-size:8px;
+  line-height:1.2;
+  font-weight:bold;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.pinball-control:active{transform:translate(1px,1px)}
+.pinball-hint{
+  min-height:12px;
+  font-family:monospace;
+  font-size:8px;
+  line-height:1.4;
+  text-align:center;
+  font-weight:bold;
+}
+@media(max-width:600px){
+  .pinball-game{padding:38px 7px 7px;gap:5px}
+  .pinball-heading{font-size:8px}
+  #pinballCanvas{height:clamp(140px,42vw,205px)}
+  .pinball-control{padding:5px 6px;font-size:7px}
+}
+
+/* =========================================================
    STATUS — CLOCK + VISITORS
 ========================================================= */
 .status-content{padding:14px 15px 15px}
@@ -1414,6 +1500,23 @@ a[href]:hover{font-weight:bold}
       <br><br>
       Chào Mạnh, chúng ta lại gặp nhau rồi.
     </div>
+  </div>
+
+  <div class="pinball-game" id="pinballGame" aria-label="3D Pinball mini game">
+    <div class="pinball-heading">
+      <span>3D PINBALL // SPACE CADET</span>
+      <span class="pinball-score" id="pinballScore">000000</span>
+      <span class="pinball-balls" id="pinballBalls">BALL 3</span>
+    </div>
+    <div class="pinball-table-wrap">
+      <canvas id="pinballCanvas" width="460" height="600" aria-label="Pinball table. Use left and right controls to operate the flippers."></canvas>
+    </div>
+    <div class="pinball-controls">
+      <button class="pinball-control" id="pinballLeft" type="button">◀ LEFT</button>
+      <button class="pinball-control" id="pinballLaunch" type="button">LAUNCH / NEW GAME</button>
+      <button class="pinball-control" id="pinballRight" type="button">RIGHT ▶</button>
+    </div>
+    <div class="pinball-hint" id="pinballHint">HOLD LEFT / RIGHT OR USE ← → KEYS</div>
   </div>
 
 </section>
@@ -4185,6 +4288,248 @@ if(minesweeperBoard){
 }
 
 /* =========================================================
+   3D PINBALL GAME
+   Runs in the LOCATION window's reserved space while minimized.
+========================================================= */
+const locationWindow = document.querySelector(".location-window");
+const pinballGame = document.getElementById("pinballGame");
+const pinballCanvas = document.getElementById("pinballCanvas");
+const pinballContext = pinballCanvas ? pinballCanvas.getContext("2d") : null;
+const pinballScoreLabel = document.getElementById("pinballScore");
+const pinballBallsLabel = document.getElementById("pinballBalls");
+const pinballHint = document.getElementById("pinballHint");
+const pinballLaunchButton = document.getElementById("pinballLaunch");
+const pinballLeftButton = document.getElementById("pinballLeft");
+const pinballRightButton = document.getElementById("pinballRight");
+const pinballState = {
+  active:false,
+  score:0,
+  balls:3,
+  launched:false,
+  gameOver:false,
+  leftPressed:false,
+  rightPressed:false,
+  ball:{x:390,y:520,vx:0,vy:0,r:8},
+  animationFrame:0,
+  lastTime:0,
+  bumpers:[{x:145,y:175,r:25},{x:315,y:175,r:25},{x:230,y:285,r:28}],
+  bumperFlash:[0,0,0]
+};
+
+function updatePinballLabels(){
+  if(pinballScoreLabel) pinballScoreLabel.textContent=String(pinballState.score).padStart(6,"0");
+  if(pinballBallsLabel) pinballBallsLabel.textContent="BALL "+pinballState.balls;
+}
+
+function resetPinballBall(){
+  pinballState.ball={x:390,y:520,vx:0,vy:0,r:8};
+  pinballState.launched=false;
+  pinballState.leftPressed=false;
+  pinballState.rightPressed=false;
+  if(pinballHint) pinballHint.textContent="PRESS LAUNCH, THEN HOLD LEFT / RIGHT";
+}
+
+function resetPinballGame(){
+  pinballState.score=0;
+  pinballState.balls=3;
+  pinballState.gameOver=false;
+  pinballState.bumperFlash=[0,0,0];
+  resetPinballBall();
+  updatePinballLabels();
+  drawPinballScene();
+}
+
+function launchPinball(){
+  if(pinballState.gameOver){
+    resetPinballGame();
+  }
+  if(!pinballState.launched){
+    pinballState.launched=true;
+    pinballState.ball.vx=-2.5;
+    pinballState.ball.vy=-8.5;
+    if(pinballHint) pinballHint.textContent="KEEP THE BALL IN PLAY!";
+  }
+}
+
+function drawPinballScene(){
+  if(!pinballContext||!pinballCanvas) return;
+  const ctx=pinballContext;
+  const w=pinballCanvas.width;
+  const h=pinballCanvas.height;
+  ctx.clearRect(0,0,w,h);
+  const bg=ctx.createLinearGradient(0,0,w,h);
+  bg.addColorStop(0,"#172b55");
+  bg.addColorStop(.55,"#102044");
+  bg.addColorStop(1,"#241b43");
+  ctx.fillStyle=bg;
+  ctx.fillRect(0,0,w,h);
+
+  ctx.strokeStyle="#d8cfb5";
+  ctx.lineWidth=8;
+  ctx.strokeRect(18,14,w-36,h-28);
+  ctx.strokeStyle="#f05a32";
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.moveTo(38,32);ctx.lineTo(38,470);ctx.lineTo(115,555);
+  ctx.moveTo(w-38,32);ctx.lineTo(w-38,470);ctx.lineTo(w-115,555);
+  ctx.stroke();
+
+  ctx.fillStyle="#f5ecd7";
+  ctx.font="bold 19px Arial";
+  ctx.textAlign="center";
+  ctx.fillText("SPACE CADET",w/2,65);
+  ctx.font="bold 10px monospace";
+  ctx.fillStyle="#f05a32";
+  ctx.fillText("QM ARCHIVE PINBALL",w/2,84);
+
+  pinballState.bumpers.forEach((bumper,index)=>{
+    const flash=pinballState.bumperFlash[index]||0;
+    ctx.beginPath();ctx.arc(bumper.x,bumper.y,bumper.r+5,0,Math.PI*2);
+    ctx.fillStyle=flash>0?"#fff0a8":"#f05a32";ctx.fill();
+    ctx.beginPath();ctx.arc(bumper.x,bumper.y,bumper.r,0,Math.PI*2);
+    ctx.fillStyle="#176f78";ctx.fill();
+    ctx.lineWidth=4;ctx.strokeStyle="#f5ecd7";ctx.stroke();
+    ctx.fillStyle="#f5ecd7";ctx.font="bold 17px Arial";ctx.fillText("✦",bumper.x,bumper.y+6);
+  });
+
+  ctx.strokeStyle="#e7ddc0";ctx.lineWidth=13;ctx.lineCap="round";
+  ctx.beginPath();
+  ctx.moveTo(115,500);ctx.lineTo(pinballState.leftPressed?205:185,475);
+  ctx.moveTo(345,500);ctx.lineTo(pinballState.rightPressed?255:275,475);
+  ctx.stroke();
+  ctx.strokeStyle="#f05a32";ctx.lineWidth=5;
+  ctx.beginPath();
+  ctx.moveTo(115,500);ctx.lineTo(pinballState.leftPressed?205:185,475);
+  ctx.moveTo(345,500);ctx.lineTo(pinballState.rightPressed?255:275,475);
+  ctx.stroke();
+
+  const ball=pinballState.ball;
+  const shine=ctx.createRadialGradient(ball.x-3,ball.y-4,1,ball.x,ball.y,ball.r+2);
+  shine.addColorStop(0,"#ffffff");shine.addColorStop(.55,"#d9e2ef");shine.addColorStop(1,"#77849a");
+  ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fillStyle=shine;ctx.fill();
+  ctx.lineWidth=1.5;ctx.strokeStyle="#fff";ctx.stroke();
+
+  if(!pinballState.launched&&!pinballState.gameOver){
+    ctx.fillStyle="#f5ecd7";ctx.font="bold 12px monospace";ctx.fillText("READY",w/2,420);
+  }
+  if(pinballState.gameOver){
+    ctx.fillStyle="rgba(8,12,30,.72)";ctx.fillRect(45,245,w-90,95);
+    ctx.fillStyle="#f5ecd7";ctx.font="bold 22px Arial";ctx.fillText("GAME OVER",w/2,285);
+    ctx.font="bold 11px monospace";ctx.fillText("PRESS NEW GAME",w/2,310);
+  }
+}
+
+function pinballTick(time){
+  if(!pinballState.active){pinballState.animationFrame=0;return;}
+  const delta=pinballState.lastTime?Math.min(2,(time-pinballState.lastTime)/16.67):1;
+  pinballState.lastTime=time;
+  const ball=pinballState.ball;
+  if(pinballState.launched&&!pinballState.gameOver){
+    ball.vy+=.19*delta;
+    ball.x+=ball.vx*delta;
+    ball.y+=ball.vy*delta;
+    if(ball.x<48){ball.x=48;ball.vx=Math.abs(ball.vx)*.82;}
+    if(ball.x>412){ball.x=412;ball.vx=-Math.abs(ball.vx)*.82;}
+    if(ball.y<28){ball.y=28;ball.vy=Math.abs(ball.vy)*.82;}
+
+    pinballState.bumpers.forEach((bumper,index)=>{
+      const dx=ball.x-bumper.x,dy=ball.y-bumper.y;
+      const distance=Math.hypot(dx,dy)||1;
+      const minimum=ball.r+bumper.r;
+      if(distance<minimum){
+        const nx=dx/distance,ny=dy/distance;
+        ball.x=bumper.x+nx*(minimum+1);
+        ball.y=bumper.y+ny*(minimum+1);
+        const dot=ball.vx*nx+ball.vy*ny;
+        ball.vx=(ball.vx-2*dot*nx)*1.12;
+        ball.vy=(ball.vy-2*dot*ny)*1.12;
+        pinballState.score+=100;
+        pinballState.bumperFlash[index]=8;
+        updatePinballLabels();
+      }
+      if(pinballState.bumperFlash[index]>0) pinballState.bumperFlash[index]-=delta;
+    });
+
+    const leftTip=pinballState.leftPressed?205:185;
+    const rightTip=pinballState.rightPressed?255:275;
+    if(ball.y>455&&ball.y<510&&ball.vy>0){
+      if(ball.x<225&&ball.x>95&&ball.x>115&&ball.x<leftTip+ball.r){
+        ball.vy=-Math.max(6,Math.abs(ball.vy)*1.12);
+        ball.vx=-2.8;
+        ball.y=455;
+      }else if(ball.x>235&&ball.x<365&&ball.x>rightTip-ball.r){
+        ball.vy=-Math.max(6,Math.abs(ball.vy)*1.12);
+        ball.vx=2.8;
+        ball.y=455;
+      }
+    }
+    if(ball.y>585){
+      pinballState.balls-=1;
+      updatePinballLabels();
+      if(pinballState.balls<=0){
+        pinballState.gameOver=true;
+        pinballState.launched=false;
+        if(pinballHint) pinballHint.textContent="GAME OVER — START A NEW GAME";
+      }else{
+        resetPinballBall();
+      }
+    }
+  }
+  drawPinballScene();
+  pinballState.animationFrame=window.requestAnimationFrame(pinballTick);
+}
+
+function setPinballGameActive(active){
+  if(!pinballGame||!pinballCanvas) return;
+  pinballState.active=Boolean(active);
+  if(pinballState.active){
+    if(!pinballState.animationFrame){
+      pinballState.lastTime=0;
+      pinballState.animationFrame=window.requestAnimationFrame(pinballTick);
+    }
+  }else if(pinballState.animationFrame){
+    window.cancelAnimationFrame(pinballState.animationFrame);
+    pinballState.animationFrame=0;
+    pinballState.lastTime=0;
+    pinballState.leftPressed=false;
+    pinballState.rightPressed=false;
+  }
+  drawPinballScene();
+}
+
+if(pinballCanvas){
+  resetPinballGame();
+  pinballLaunchButton.addEventListener("click",launchPinball);
+  const setFlipper=(side,pressed)=>{
+    pinballState[side+"Pressed"]=pressed;
+    drawPinballScene();
+  };
+  [[pinballLeftButton,"left"],[pinballRightButton,"right"]].forEach(([button,side])=>{
+    button.addEventListener("pointerdown",event=>{event.preventDefault();setFlipper(side,true);});
+    ["pointerup","pointerleave","pointercancel"].forEach(name=>button.addEventListener(name,()=>setFlipper(side,false)));
+  });
+  pinballCanvas.addEventListener("pointerdown",event=>{
+    if(!pinballState.active||!pinballState.launched) return;
+    const rect=pinballCanvas.getBoundingClientRect();
+    const x=(event.clientX-rect.left)/rect.width*pinballCanvas.width;
+    setFlipper(x<pinballCanvas.width/2?"left":"right",true);
+  });
+  ["pointerup","pointerleave","pointercancel"].forEach(name=>pinballCanvas.addEventListener(name,()=>{
+    pinballState.leftPressed=false;pinballState.rightPressed=false;drawPinballScene();
+  }));
+  document.addEventListener("keydown",event=>{
+    if(!pinballState.active) return;
+    if(event.code==="ArrowLeft"){event.preventDefault();setFlipper("left",true);}
+    if(event.code==="ArrowRight"){event.preventDefault();setFlipper("right",true);}
+    if(event.code==="Space"){event.preventDefault();launchPinball();}
+  });
+  document.addEventListener("keyup",event=>{
+    if(event.code==="ArrowLeft") setFlipper("left",false);
+    if(event.code==="ArrowRight") setFlipper("right",false);
+  });
+}
+
+/* =========================================================
    WINDOW CONTROLS
 ========================================================= */
 
@@ -4226,6 +4571,9 @@ function restoreArchiveWindow(windowElement){
   }
   if(windowElement===systemWindow){
     setMineGameActive(false);
+  }
+  if(windowElement===locationWindow){
+    setPinballGameActive(false);
   }
 
   const restoreButton =
@@ -4289,6 +4637,9 @@ function dismissArchiveWindow(windowElement,action="minimize"){
     }
     if(windowElement===systemWindow){
       setMineGameActive(true);
+    }
+    if(windowElement===locationWindow){
+      setPinballGameActive(true);
     }
   },250);
 }
