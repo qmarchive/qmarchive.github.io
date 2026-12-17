@@ -63,34 +63,39 @@ body::before{
   opacity:.45;
 }
 /* CRT AMBIENT — subtle phosphor glow, analog grain and slow refresh band */
+body{
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(23,111,120,.16),transparent 72%),
+    linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)),
+    #d8cfb5;
+  background-attachment:fixed;
+}
 body::after{
   content:"";
   position:fixed;
-  inset:0;
+  top:0;
+  left:0;
+  width:100%;
+  height:12vh;
   pointer-events:none;
   z-index:0;
-  background:
-    repeating-radial-gradient(circle at 17% 23%,rgba(21,23,47,.022) 0 0.55px,transparent .7px 3px),
-    radial-gradient(ellipse at 50% 45%,rgba(23,111,120,.12),transparent 68%),
-    linear-gradient(to bottom,transparent 0%,rgba(23,111,120,.025) 46%,rgba(245,236,215,.12) 50%,rgba(23,111,120,.025) 54%,transparent 100%);
-  background-size:auto,auto,100% 260%;
-  background-position:center,center,0 -130%;
-  opacity:.26;
-  animation:crt-refresh 30s linear infinite,crt-phosphor 7s ease-in-out infinite;
+  background:linear-gradient(to bottom,
+    transparent 0%,
+    rgba(23,111,120,.045) 38%,
+    rgba(245,236,215,.24) 50%,
+    rgba(23,111,120,.045) 62%,
+    transparent 100%);
+  transform:translate3d(0,0,0);
+  animation:crt-refresh 28s linear infinite;
+  will-change:transform;
 }
 @keyframes crt-refresh{
-  from{background-position:center,center,0 -130%;}
-  to{background-position:center,center,0 130%;}
-}
-@keyframes crt-phosphor{
-  0%,100%{opacity:.22;}
-  48%{opacity:.27;}
-  51%{opacity:.24;}
-  53%{opacity:.28;}
+  from{transform:translate3d(0,0,0);}
+  to{transform:translate3d(0,100vh,0);}
 }
 .page{position:relative;z-index:1;width:100%;min-height:100vh;padding:10px 14px 82px}
 @media(prefers-reduced-motion:reduce){
-  body::after{animation:none;background-position:center,center,0 0;}
+  body::after{animation:none;display:none;}
 }
 .window{
   background:var(--paper);
