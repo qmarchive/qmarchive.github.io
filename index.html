@@ -442,7 +442,7 @@ a[href]:hover{font-weight:bold}
 .hero-date{display:block;margin-top:6px;text-align:right;font-family:monospace;font-size:9px}
 
 /* =========================================================
-   SPIDER SHIN — COMIC STRIPS + HERO WINDOW GAME
+   SPIDER SHIN — HERO WINDOW MINIMIZED GAME
 ========================================================= */
 .hero-window{position:relative}
 .dino-game{
@@ -453,91 +453,17 @@ a[href]:hover{font-weight:bold}
   flex-direction:column;
   align-items:center;
   justify-content:center;
-  gap:8px;
-  padding:44px 18px 12px;
+  gap:10px;
+  padding:48px 18px 16px;
   border:3px solid var(--blue);
   background:var(--paper);
   color:var(--blue);
   visibility:hidden;
   pointer-events:none;
-  overflow-y:auto;
 }
 .hero-window.window-dismissed .dino-game{
   visibility:visible;
   pointer-events:auto;
-}
-.dino-comic{
-  width:min(680px,100%);
-  flex:0 0 auto;
-  padding:5px;
-  border:2px solid var(--blue);
-  background:#e7ddc0;
-  box-shadow:3px 3px 0 rgba(21,23,47,.18);
-}
-.dino-comic-title{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  margin:0 1px 5px;
-  padding-bottom:3px;
-  border-bottom:2px solid var(--blue);
-  font-family:monospace;
-  font-size:9px;
-  line-height:1.2;
-  font-weight:900;
-  letter-spacing:.5px;
-}
-.dino-comic-panels{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:5px;
-}
-.dino-comic-panel{
-  position:relative;
-  min-width:0;
-  min-height:82px;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:space-between;
-  overflow:hidden;
-  padding:4px 3px 3px;
-  border:2px solid var(--blue);
-  background:#f5ecd7;
-  text-align:center;
-}
-.dino-comic-art{
-  width:100%;
-  height:43px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  font-size:25px;
-  line-height:1;
-}
-.dino-comic-art svg{width:42px;height:42px;flex:0 0 auto;overflow:visible}
-.dino-comic-copy{
-  width:100%;
-  font-family:monospace;
-  font-size:8px;
-  line-height:1.25;
-  font-weight:bold;
-}
-.dino-comic-bubble{
-  position:absolute;
-  top:3px;
-  right:3px;
-  max-width:66%;
-  padding:2px 4px;
-  border:1.5px solid var(--blue);
-  border-radius:8px;
-  background:#fff8e8;
-  font-family:monospace;
-  font-size:7px;
-  line-height:1.1;
-  font-weight:bold;
 }
 .dino-game-heading{
   width:min(680px,100%);
@@ -565,17 +491,12 @@ a[href]:hover{font-weight:bold}
   touch-action:manipulation;
 }
 .dino-game-hint{
-  min-height:18px;
-  width:min(680px,100%);
-  padding:2px 5px;
-  border-top:1px dotted var(--blue);
-  border-bottom:1px dotted var(--blue);
-  font-family:Georgia,'Times New Roman',serif;
-  font-size:clamp(12px,1.5vw,17px);
-  line-height:1.35;
+  min-height:16px;
+  font-family:monospace;
+  font-size:9px;
+  line-height:1.5;
   text-align:center;
   font-weight:bold;
-  font-style:italic;
 }
 .dino-game-restart{
   padding:5px 10px;
@@ -589,18 +510,10 @@ a[href]:hover{font-weight:bold}
 }
 .dino-game-restart:active{transform:translate(1px,1px)}
 @media(max-width:600px){
-  .dino-game{padding:40px 8px 9px;gap:6px}
-  .dino-comic{padding:4px}
-  .dino-comic-title{font-size:8px;margin-bottom:4px}
-  .dino-comic-panels{gap:3px}
-  .dino-comic-panel{min-height:70px;padding:3px 2px 2px}
-  .dino-comic-art{height:35px;font-size:20px;gap:2px}
-  .dino-comic-art svg{width:34px;height:34px}
-  .dino-comic-copy{font-size:7px}
-  .dino-comic-bubble{font-size:6px;max-width:68%}
+  .dino-game{padding:48px 10px 12px;gap:8px}
   .dino-game-heading{font-size:9px}
-  #dinoGameCanvas{height:clamp(92px,20vw,135px)}
-  .dino-game-hint{font-size:12px}
+  #dinoGameCanvas{height:clamp(100px,24vw,145px)}
+  .dino-game-hint{font-size:8px}
 }
 
 /* =========================================================
@@ -1500,43 +1413,6 @@ a[href]:hover{font-weight:bold}
   </div>
 
   <div class="dino-game" id="dinoGame" aria-label="Spider Shin mini game">
-    <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden">
-      <symbol id="spiderShinComicMascot" viewBox="0 0 64 64">
-        <g fill="none" stroke="#15172f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 35 9 29 4 20M20 43 7 47 3 56M27 48 20 59M42 35 55 29 60 20M44 43 57 47 61 56M37 48 44 59M22 29 12 18 13 9M42 29 52 18 51 9"/>
-        </g>
-        <ellipse cx="32" cy="39" rx="17" ry="15" fill="#e44735" stroke="#15172f" stroke-width="3"/>
-        <path d="M16 43 Q32 35 48 43 L45 52 Q32 61 19 52Z" fill="#24558c" stroke="#15172f" stroke-width="2"/>
-        <path d="M32 3 C43 3 51 11 50 22 C49 31 42 35 32 35 C22 35 15 31 14 22 C13 11 21 3 32 3Z" fill="#ff7460" stroke="#15172f" stroke-width="3"/>
-        <ellipse cx="25" cy="19" rx="4.5" ry="6" fill="#fff8e8" stroke="#15172f" stroke-width="1.5"/>
-        <ellipse cx="39" cy="19" rx="4.5" ry="6" fill="#fff8e8" stroke="#15172f" stroke-width="1.5"/>
-        <path d="M32 4V32M16 19H48M20 8 44 30M44 8 20 30" stroke="#8d2933" stroke-width="1" fill="none"/>
-        <ellipse cx="25" cy="19" rx="3.5" ry="5" fill="#fff8e8"/>
-        <ellipse cx="39" cy="19" rx="3.5" ry="5" fill="#fff8e8"/>
-      </symbol>
-    </svg>
-
-    <section class="dino-comic" aria-label="Spider Shin Daily Comic Issue 001">
-      <div class="dino-comic-title"><span>SPIDER SHIN'S DAILY COMIC</span><span>ISSUE 001</span></div>
-      <div class="dino-comic-panels">
-        <div class="dino-comic-panel">
-          <span class="dino-comic-bubble">♪ NICE DAY.</span>
-          <div class="dino-comic-art"><span>♫</span><svg viewBox="0 0 64 64"><use href="#spiderShinComicMascot"/></svg><span>▰</span></div>
-          <div class="dino-comic-copy">THE ART OF DOING NOTHING.</div>
-        </div>
-        <div class="dino-comic-panel">
-          <span class="dino-comic-bubble">…OH.</span>
-          <div class="dino-comic-art"><svg viewBox="0 0 64 64"><use href="#spiderShinComicMascot"/></svg><span style="font-size:29px">🌵</span></div>
-          <div class="dino-comic-copy">A CACTUS. HIS NATURAL ENEMY.</div>
-        </div>
-        <div class="dino-comic-panel">
-          <span class="dino-comic-bubble">NOPE!</span>
-          <div class="dino-comic-art"><span>💨</span><svg viewBox="0 0 64 64" style="transform:rotate(18deg)"><use href="#spiderShinComicMascot"/></svg></div>
-          <div class="dino-comic-copy">NAP TIME IS CANCELLED.</div>
-        </div>
-      </div>
-    </section>
-
     <div class="dino-game-heading">
       <span>SPIDER SHIN // WEB RUNNER</span>
       <span class="dino-game-score" id="dinoGameScore">00000</span>
@@ -1544,29 +1420,7 @@ a[href]:hover{font-weight:bold}
     <div class="dino-game-canvas-wrap">
       <canvas id="dinoGameCanvas" width="680" height="165" aria-label="Spider Shin jumping over cacti"></canvas>
     </div>
-    <div class="dino-game-hint" id="dinoGameHint">"I'm not fat. I'm just full of greatness."</div>
-
-    <section class="dino-comic" aria-label="Spider Shin Daily Comic Issue 002">
-      <div class="dino-comic-title"><span>SPIDER SHIN'S DAILY COMIC</span><span>ISSUE 002</span></div>
-      <div class="dino-comic-panels">
-        <div class="dino-comic-panel">
-          <span class="dino-comic-bubble">WHO'S THAT?</span>
-          <div class="dino-comic-art"><span>🪞</span><svg viewBox="0 0 64 64"><use href="#spiderShinComicMascot"/></svg></div>
-          <div class="dino-comic-copy">A MOMENT WITH THE MIRROR.</div>
-        </div>
-        <div class="dino-comic-panel">
-          <span class="dino-comic-bubble">PERFECT.</span>
-          <div class="dino-comic-art"><svg viewBox="0 0 64 64" style="transform:scale(1.12)"><use href="#spiderShinComicMascot"/></svg><span>✦</span></div>
-          <div class="dino-comic-copy">BUILT DIFFERENT. MOSTLY ROUND.</div>
-        </div>
-        <div class="dino-comic-panel">
-          <span class="dino-comic-bubble">♥</span>
-          <div class="dino-comic-art"><svg viewBox="0 0 64 64"><use href="#spiderShinComicMascot"/></svg><span>🍔</span></div>
-          <div class="dino-comic-copy">HAPPILY EVER AFTER.</div>
-        </div>
-      </div>
-    </section>
-
+    <div class="dino-game-hint" id="dinoGameHint">SPACE / ↑ / TAP TO JUMP</div>
     <button class="dino-game-restart" id="dinoGameRestart" type="button" hidden>PLAY AGAIN</button>
   </div>
 
@@ -4170,7 +4024,7 @@ function resetDinoGame(){
   dinoState.dinosaur.jumping=false;
   dinoState.obstacles=[];
   dinoState.groundOffset=0;
-  if(dinoHint) dinoHint.textContent="\"I'm not fat. I'm just full of greatness.\"";
+  if(dinoHint) dinoHint.textContent="SPIDER SHIN NEEDS YOU // SPACE / ↑ / TAP";
   if(dinoRestartButton) dinoRestartButton.hidden=true;
   updateDinoScore();
   drawDinoScene();
