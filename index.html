@@ -671,33 +671,41 @@ a[href]:hover{font-weight:bold}
   display:block;
   overflow:hidden;
   padding:0;
-  container-type:inline-size;
 }
 .photos-track{
   display:flex;
+  flex-flow:row nowrap;
+  align-items:flex-start;
   width:max-content;
+  gap:0;
   will-change:transform;
-  animation:photos-marquee var(--photos-duration,120s) linear infinite;
+  animation:photos-marquee var(--photos-duration,240s) linear infinite;
 }
 .photos-set{
   display:flex;
   flex:0 0 auto;
+  flex-flow:row nowrap;
   align-items:flex-start;
   gap:9px;
   width:max-content;
   padding:9px;
+  box-sizing:border-box;
 }
 .photo-card{
   display:block;
-  flex:0 0 calc((100cqi - 45px)/4);
+  flex:0 0 var(--photo-card-width,180px);
+  width:var(--photo-card-width,180px);
   min-width:0;
+  box-sizing:border-box;
   color:var(--blue);
   text-decoration:none;
 }
 .photo-image{
+  width:100%;
   aspect-ratio:4 / 3;
   overflow:hidden;
   border:3px solid var(--blue);
+  box-sizing:border-box;
 }
 .photo-image img{
   width:100%;
@@ -1988,86 +1996,146 @@ function renderPhotographs(items){
       .slice(0,8)
       .map(entry=>entry.item);
 
-  const cards = latestItems.map(item=>{
-
-    const slug =
-      item.slug || slugify(item.title);
-
-    const image =
-      item.image ||
-      item.src ||
-      item.thumbnail ||
-      "";
-
-    return `
-      <a class="photo-card"
-         href="/photographs/?slug=${encodeURIComponent(slug)}">
-
-        <div class="photo-image">
-          <img
-            src="${escapeHTML(image)}"
-            alt="${escapeHTML(item.title || "")}" 
-          >
-        </div>
-
-        <div class="photo-meta">
-          <div class="photo-title">
-            ${escapeHTML(item.title || "")}
-          </div>
-        </div>
-
-      </a>
-    `;
-
-  }).join("");
-
-  container.innerHTML = `
-    <div class="photos-track">
-      <div class="photos-set">
-        ${cards}
-      </div>
-      <div class="photos-set" aria-hidden="true">
-        ${cards.replace(/<a class="photo-card"/g, '<a class="photo-card" tabindex="-1"')}
-      </div>
-    </div>
-  `;
-
-  const track = container.querySelector(".photos-track");
-  const firstSet = container.querySelector(".photos-set");
-
-  if(!track || !firstSet) return;
-
   let resizeObserver = null;
+  let resizeFallback = null;
 
-  const updatePhotosMarquee = () => {
-    const distance = firstSet.getBoundingClientRect().width;
+  const buildPhotosMarquee = () => {
 
-    if(!Number.isFinite(distance) || distance <= 0) return;
+    const containerWidth =
+      container.clientWidth;
+
+    if(!containerWidth){
+      requestAnimationFrame(buildPhotosMarquee);
+      return;
+    }
 
     /*
-      Move by the measured width of exactly one complete image set.
-      At the end of the animation, the duplicate set occupies the
-      first set's original position, so the loop has no blank interval.
-      8 px/second gives the slow, steady movement requested.
+      Keep the original four-column sizing.
+      Four cards plus their gaps and outer padding exactly fill
+      the visible Photographs window.
     */
-    const duration = distance / 8;
+    const cardWidth =
+      Math.max(1,(containerWidth - 45) / 4);
 
-    track.style.setProperty("--photos-distance", `${distance}px`);
-    track.style.setProperty("--photos-duration", `${duration}s`);
+    /*
+      A complete set must be at least as wide as the viewport.
+      If the archive currently contains fewer than four photos,
+      repeat those same source items to prevent an empty region.
+      The unique source list remains capped at eight photographs.
+    */
+    const displayItems =
+      latestItems.slice();
 
-    /* Recalculate the animation from its new exact distance. */
-    track.style.animation = "none";
-    void track.offsetWidth;
-    track.style.animation = "";
+    let repeatIndex = 0;
+
+    while(displayItems.length < 4){
+      displayItems.push(
+        latestItems[repeatIndex % latestItems.length]
+      );
+      repeatIndex++;
+    }
+
+    const cards = displayItems.map(item=>{
+
+      const slug =
+        item.slug || slugify(item.title);
+
+      const image =
+        item.image ||
+        item.src ||
+        item.thumbnail ||
+        "";
+
+      return `
+        <a class="photo-card"
+           href="/photographs/?slug=${encodeURIComponent(slug)}"
+           style="--photo-card-width:${cardWidth}px">
+
+          <div class="photo-image">
+            <img
+              src="${escapeHTML(image)}"
+              alt="${escapeHTML(item.title || "")}"
+              loading="eager"
+              decoding="async"
+            >
+          </div>
+
+          <div class="photo-meta">
+            <div class="photo-title">
+              ${escapeHTML(item.title || "")}
+            </div>
+          </div>
+
+        </a>
+      `;
+
+    }).join("");
+
+    container.innerHTML = `
+      <div class="photos-track">
+        <div class="photos-set">
+          ${cards}
+        </div>
+        <div class="photos-set" aria-hidden="true">
+          ${cards.replace(/<a class="photo-card"/g, '<a class="photo-card" tabindex="-1"')}
+        </div>
+      </div>
+    `;
+
+    const track =
+      container.querySelector(".photos-track");
+
+    const firstSet =
+      container.querySelector(".photos-set");
+
+    if(!track || !firstSet) return;
+
+    /*
+      Measure the actual laid-out set, including its padding.
+      The duplicate is identical, so translating by this exact
+      distance places copy two precisely where copy one began.
+    */
+    const distance =
+      firstSet.getBoundingClientRect().width;
+
+    if(!Number.isFinite(distance) || distance < containerWidth){
+      return;
+    }
+
+    /* Slow, constant motion: four CSS pixels per second. */
+    const duration =
+      distance / 4;
+
+    track.style.setProperty(
+      "--photos-distance",
+      `${distance}px`
+    );
+
+    track.style.setProperty(
+      "--photos-duration",
+      `${duration}s`
+    );
   };
 
-  updatePhotosMarquee();
+  buildPhotosMarquee();
 
   if("ResizeObserver" in window){
-    resizeObserver = new ResizeObserver(updatePhotosMarquee);
+    resizeObserver =
+      new ResizeObserver(()=>{
+        buildPhotosMarquee();
+      });
+
     resizeObserver.observe(container);
   }else{
-    window.addEventListener("resize", updatePhotosMarquee, {passive:true});
+    resizeFallback = ()=>{
+      buildPhotosMarquee();
+    };
+
+    window.addEventListener(
+      "resize",
+      resizeFallback,
+      {passive:true}
+    );
   }
 }
 
