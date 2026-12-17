@@ -53,50 +53,7 @@ body{
   --white:#f5ecd7;
   --border:3px solid var(--blue);
 }
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:99999;
-  background:repeating-linear-gradient(to bottom,rgba(21,23,47,.035) 0px,rgba(21,23,47,.035) 1px,transparent 1px,transparent 4px);
-  opacity:.45;
-}
-/* CRT AMBIENT — subtle phosphor glow, analog grain and slow refresh band */
-body{
-  background:
-    radial-gradient(ellipse at 50% 42%,rgba(23,111,120,.16),transparent 72%),
-    linear-gradient(rgba(255,255,255,.08),rgba(255,255,255,.08)),
-    #d8cfb5;
-  background-attachment:fixed;
-}
-body::after{
-  content:"";
-  position:fixed;
-  top:0;
-  left:0;
-  width:100%;
-  height:12vh;
-  pointer-events:none;
-  z-index:0;
-  background:linear-gradient(to bottom,
-    transparent 0%,
-    rgba(23,111,120,.045) 38%,
-    rgba(245,236,215,.24) 50%,
-    rgba(23,111,120,.045) 62%,
-    transparent 100%);
-  transform:translate3d(0,0,0);
-  animation:crt-refresh 28s linear infinite;
-  will-change:transform;
-}
-@keyframes crt-refresh{
-  from{transform:translate3d(0,0,0);}
-  to{transform:translate3d(0,100vh,0);}
-}
-.page{position:relative;z-index:1;width:100%;min-height:100vh;padding:10px 14px 82px}
-@media(prefers-reduced-motion:reduce){
-  body::after{animation:none;display:none;}
-}
+.page{width:100%;min-height:100vh;padding:10px 14px 82px}
 .window{
   background:var(--paper);
   border:var(--border);
@@ -2136,9 +2093,9 @@ function renderPhotographs(items){
       return;
     }
 
-    /* Slow, constant motion: four CSS pixels per second. */
+    /* Slightly faster, constant motion: five CSS pixels per second. */
     const duration =
-      distance / 4;
+      distance / 5;
 
     track.style.setProperty(
       "--photos-distance",
