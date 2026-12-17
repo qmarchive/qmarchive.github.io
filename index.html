@@ -677,7 +677,7 @@ a[href]:hover{font-weight:bold}
   display:flex;
   width:max-content;
   will-change:transform;
-  animation:photos-marquee 60s linear infinite;
+  animation:photos-marquee var(--photos-duration,120s) linear infinite;
 }
 .photos-set{
   display:flex;
@@ -712,8 +712,8 @@ a[href]:hover{font-weight:bold}
 .photo-meta{padding:6px 2px}
 .photo-title{font-size:10px;line-height:1.3}
 @keyframes photos-marquee{
-  from{transform:translateX(0);}
-  to{transform:translateX(-50%);}
+  from{transform:translate3d(0,0,0);}
+  to{transform:translate3d(calc(0px - var(--photos-distance, 0px)),0,0);}
 }
 @media(prefers-reduced-motion:reduce){
   .photos-track{animation:none;}
@@ -2031,6 +2031,44 @@ function renderPhotographs(items){
       </div>
     </div>
   `;
+
+  const track = container.querySelector(".photos-track");
+  const firstSet = container.querySelector(".photos-set");
+
+  if(!track || !firstSet) return;
+
+  let resizeObserver = null;
+
+  const updatePhotosMarquee = () => {
+    const distance = firstSet.getBoundingClientRect().width;
+
+    if(!Number.isFinite(distance) || distance <= 0) return;
+
+    /*
+      Move by the measured width of exactly one complete image set.
+      At the end of the animation, the duplicate set occupies the
+      first set's original position, so the loop has no blank interval.
+      8 px/second gives the slow, steady movement requested.
+    */
+    const duration = distance / 8;
+
+    track.style.setProperty("--photos-distance", `${distance}px`);
+    track.style.setProperty("--photos-duration", `${duration}s`);
+
+    /* Recalculate the animation from its new exact distance. */
+    track.style.animation = "none";
+    void track.offsetWidth;
+    track.style.animation = "";
+  };
+
+  updatePhotosMarquee();
+
+  if("ResizeObserver" in window){
+    resizeObserver = new ResizeObserver(updatePhotosMarquee);
+    resizeObserver.observe(container);
+  }else{
+    window.addEventListener("resize", updatePhotosMarquee, {passive:true});
+  }
 }
 
 /* =========================================================
