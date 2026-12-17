@@ -12,7 +12,7 @@ Trong Winmart, tôi xới tung cả tủ đông. Chỉ tìm cho ra cái vị cel
 
 Tôi thường pha matcha với 1 chút sữa yến mạch. Nhà tôi luôn sẵn. Một lượng cafein vừa đủ cùng thêm EGCG. Tôi đã không còn tích trữ vodka nữa.
 
-Những lần say xỉn, tôi chẳng thể viết nổi một từ nào. Con chữ cứ nhảy nhót lên xuống cho đến khi mắt tôi dần khép lại. Match hợp với tôi hơn. 
+Những lần say xỉn, tôi chẳng thể viết nổi một từ nào. Con chữ cứ nhảy nhót lên xuống cho đến khi mắt tôi dần khép lại. Matcha hợp với tôi hơn. 
 
 Tôi Lang Thang trong mấy con ngõ ở Trúc Bạch. Thứ ánh sáng mờ mịt len lỏi vào trong ngóc ngách và California Dream vụt qua. 
 
@@ -20,11 +20,11 @@ Có vài người bạn vẫy tay chào. Chúng tôi cách nhau chừng mười 
 
 Những khu chung cư đông đúc và dòng người liên tục va vào nhau.
 
-Tôi thì ngớ ngẩn khi đặt trọn niềm tin vào cây kem cuối cùng trong siêu thị. Tôi cần một lý do để tiếp tục. Không giống với kiểu của Matt Haig. 
+Tôi thì ngớ ngẩn khi đặt trọn niềm tin vào cây kem cuối cùng trong cửa hàng tiện lợi. Tôi cần một lý do để tiếp tục. Không giống với kiểu của Matt Haig. 
 
-Cảm giác an ủi mãnh liệt trong tôi khi xem lại Đoạ Lạc Thiên Sứ. Có vài khoảng trống để lại. Lần nào cũng vậy, nhưng tôi không còn cố lấp đầy nó như mọi khi. Có hàng ngàn bi kịch xảy ra mỗi ngày trong cái thành phố chật hẹp này. Không biết cái quỹ máu thành phố còn thiếu nhiều không nhỉ. 
+Cảm giác an ủi mãnh liệt trong tôi khi xem lại Đoạ Lạc Thiên Sứ. Có vài khoảng trống để lại. Lần nào cũng vậy, nhưng tôi không còn cố lấp đầy nó như mọi khi. Có hàng ngàn bi kịch xảy ra mỗi ngày trong cái nơi trú ẩn chật hẹp này. Không biết cái quỹ máu thành phố còn thiếu nhiều không nhỉ. 
 
-Tác dụng phụ. Nếu có loại nấm màu xanh tuyệt đẹp đấy, có lẽ tôi đã chết đi sống lại cả chục lần. Mấy đứa hình nhân bé tin hin vậy có thể làm hại được ai chứ ? 
+Tác dụng phụ. Nếu có loại nấm màu xanh tuyệt đẹp đấy, tôi đã chết đi sống lại cả chục lần. Mấy đứa hình nhân bé tin hin vậy có thể làm hại được ai chứ ? 
 
 Em xâm nhập vào cuộc sống của tôi dù tôi không đồng thuận. Cố gắng, hãy giữ an toàn và sống khoẻ mạnh . Những điều tử tế sẽ đồng hành cùng em. 
 
