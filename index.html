@@ -967,7 +967,39 @@ a[href]:hover{font-weight:bold}
   height:auto;
   object-fit:contain;
   border:0;
+  pointer-events:auto;
+  cursor:pointer;
+  transform-origin:bottom left;
+  transition:transform .2s ease;
+}
+.hero-image img.joey-cutout:hover{
+  transform:scale(1.12);
+}
+.hero-image img.joey-cutout + .joey-speech-bubble{
+  position:absolute;
+  left:-12px;
+  bottom:205px;
+  z-index:10;
+  display:block;
+  padding:9px 13px;
+  border:2px solid var(--blue);
+  background:var(--paper);
+  color:var(--blue);
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  font-weight:bold;
+  white-space:nowrap;
+  box-shadow:3px 3px 0 var(--blue);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(5px);
+  transition:opacity .18s ease,transform .18s ease,visibility .18s ease;
   pointer-events:none;
+}
+.hero-image img.joey-cutout:hover + .joey-speech-bubble{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
 }
 /* BREAK THE RULES STICKER — HOME PAGE */
 .hero-image img.break-rules-sticker{
@@ -1576,6 +1608,7 @@ a[href]:hover{font-weight:bold}
       src="/home/home-joey.png"
       alt="Joey"
     >
+    <div class="joey-speech-bubble">How u doin ?</div>
     <img
       class="break-rules-sticker"
       src="/home/break-the-rules.png"
