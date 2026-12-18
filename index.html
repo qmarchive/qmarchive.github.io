@@ -431,7 +431,7 @@ a[href]:hover{font-weight:bold}
 .cassette img[src$=".gif"]{image-rendering:auto}
 .cassette-caption{margin-top:8px;text-align:center;font-family:monospace;font-size:10px;line-height:1.5;font-weight:bold}
 
-.hero-window{overflow:visible;position:relative;z-index:6}
+.hero-window{overflow:visible;position:relative;z-index:100001}
 .hero-image{position:relative;padding:10px;overflow:visible}
 .hero-image img{display:block;width:100%;height:auto;max-height:570px;object-fit:cover;border:3px solid var(--blue)}
 .hero-caption{
@@ -985,6 +985,21 @@ a[href]:hover{font-weight:bold}
   border:0;
   pointer-events:none;
 }
+/* I KNEW YOU STICKER — HOME PAGE */
+.hero-image img.i-knew-you-sticker{
+  position:absolute;
+  left:65px;
+  bottom:-25px;
+  z-index:100002;
+  display:block;
+  width:155px;
+  max-width:155px;
+  max-height:none;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
 .music-icon{
   width:35px;height:35px;display:flex;align-items:center;justify-content:center;
   background:var(--orange);border:3px solid var(--blue);font-weight:bold;
@@ -1528,6 +1543,11 @@ a[href]:hover{font-weight:bold}
       class="break-rules-sticker"
       src="/home/break-the-rules.png"
       alt="Break the Rules"
+    >
+    <img
+      class="i-knew-you-sticker"
+      src="/home/i-knew-you.png"
+      alt="I Knew You"
     >
   </div>
 
