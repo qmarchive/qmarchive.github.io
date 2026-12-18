@@ -357,20 +357,14 @@ a[href]:hover{font-weight:bold}
 .browser-loading{
   position:fixed;
   inset:0;
-  z-index:100005;
+  z-index:99998;
   display:none;
   align-items:center;
   justify-content:center;
-  background:#d8cfb5;
+  background:rgba(216,207,181,.92);
 }
 .browser-loading.open{
   display:flex;
-}
-body.fake-loading-active > :not(#browserLoading){
-  visibility:hidden !important;
-}
-body.fake-loading-active::before{
-  display:none !important;
 }
 .browser-loading-window{
   width:min(430px,calc(100% - 40px));
@@ -3680,10 +3674,6 @@ function fakeLoading(
 
   browserLoadingText.textContent =
     label;
-
-  document.body.classList.add(
-    "fake-loading-active"
-  );
 
   browserLoading.classList.add(
     "open"
