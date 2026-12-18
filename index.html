@@ -431,8 +431,8 @@ a[href]:hover{font-weight:bold}
 .cassette img[src$=".gif"]{image-rendering:auto}
 .cassette-caption{margin-top:8px;text-align:center;font-family:monospace;font-size:10px;line-height:1.5;font-weight:bold}
 
-.hero-window{overflow:hidden}
-.hero-image{position:relative;padding:10px}
+.hero-window{overflow:visible;position:relative;z-index:6}
+.hero-image{position:relative;padding:10px;overflow:visible}
 .hero-image img{display:block;width:100%;height:auto;max-height:570px;object-fit:cover;border:3px solid var(--blue)}
 .hero-caption{
   position:absolute;left:30px;bottom:24px;max-width:72%;padding:10px 14px;
