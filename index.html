@@ -933,7 +933,7 @@ a[href]:hover{font-weight:bold}
 ========================================================= */
 .music-player{
   position:fixed;width:min(940px,calc(100% - 28px));left:50%;right:auto;bottom:10px;
-  transform:translateX(-50%);z-index:10000;display:grid;
+  transform:translateX(-50%);z-index:100004;display:grid;
   grid-template-columns:auto minmax(150px,1fr) auto minmax(150px,1.5fr) auto;
   gap:9px;align-items:center;padding:6px 8px;background:var(--paper);
   border:3px solid var(--blue);box-shadow:5px 5px 0 var(--blue);
@@ -979,6 +979,21 @@ a[href]:hover{font-weight:bold}
   display:block;
   width:150px;
   max-width:150px;
+  max-height:none;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+/* radiohead sticker — hero window */
+.hero-image img.radiohead-sticker{
+  position:absolute;
+  left:-5px;
+  bottom:-5px;
+  z-index:100003;
+  display:block;
+  width:165px;
+  max-width:165px;
   max-height:none;
   height:auto;
   object-fit:contain;
@@ -1550,6 +1565,11 @@ a[href]:hover{font-weight:bold}
       class="break-rules-sticker"
       src="/home/break-the-rules.png"
       alt="Break the Rules"
+    >
+    <img
+      class="radiohead-sticker"
+      src="/home/radiohead.png"
+      alt="radiohead"
     >
   </div>
 
