@@ -940,15 +940,15 @@ a[href]:hover{font-weight:bold}
 .audio-name:hover{font-weight:bold}
 .audio-nav:disabled{opacity:.35;cursor:default}
 
-/* BILLIE STICKER — FIXED LOWER-LEFT POSITION */
+/* BILLIE STICKER — PAGE BOTTOM LEFT */
 .billie-sticker{
-  position:fixed;
+  position:absolute;
   left:0;
-  bottom:22px;
+  bottom:0;
   z-index:100005;
   display:block;
-  width:150px;
-  max-width:150px;
+  width:225px;
+  max-width:225px;
   height:auto;
   object-fit:contain;
   border:0;
@@ -5402,6 +5402,11 @@ init();
   src="/home/billie.png"
   alt="Billie Eilish sticker"
 >
+<script>
+  const billieSticker = document.querySelector('.billie-sticker');
+  const archivePage = document.querySelector('.page');
+  if (billieSticker && archivePage) archivePage.appendChild(billieSticker);
+</script>
 
 </body>
 </html>
