@@ -132,6 +132,17 @@ body::before{
 }
 
 /* WINDOW CONTROLS — MINIMIZE / MAXIMIZE / CLOSE */
+@keyframes windowScalePulse{
+  0%{transform:scale(1)}
+  45%{transform:scale(1.045)}
+  100%{transform:scale(1)}
+}
+.window.window-scale-pulse{
+  animation:windowScalePulse .42s ease-out;
+}
+.window.portrait-window.window-maximized{
+  z-index:2147483646;
+}
 .window.window-maximized{
   position:fixed;
   top:50%;
@@ -5072,6 +5083,24 @@ function toggleMaximizeArchiveWindow(windowElement){
   }
 
   windowElement.classList.remove("window-showing");
+
+  if(
+    windowElement.classList.contains("profile-window") ||
+    windowElement.classList.contains("system-window") ||
+    windowElement.classList.contains("location-window") ||
+    windowElement.classList.contains("status-window") ||
+    windowElement.classList.contains("hero-window")
+  ){
+    windowElement.classList.remove("window-scale-pulse");
+    void windowElement.offsetWidth;
+    windowElement.classList.add("window-scale-pulse");
+    windowElement.addEventListener(
+      "animationend",
+      ()=>windowElement.classList.remove("window-scale-pulse"),
+      {once:true}
+    );
+    return;
+  }
 
   const isMaximized =
     windowElement.classList.toggle("window-maximized");
