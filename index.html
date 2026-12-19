@@ -955,6 +955,21 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+/* EMINEM STICKER — PAGE BOTTOM LEFT */
+.eminem-sticker{
+  position:absolute;
+  left:105px;
+  bottom:48px;
+  z-index:100003;
+  display:block;
+  width:145px;
+  max-width:145px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* =========================================================
    MUSIC PLAYER
 ========================================================= */
@@ -5402,6 +5417,16 @@ init();
   src="/home/billie.png"
   alt="Billie Eilish sticker"
 >
+<img
+  class="eminem-sticker"
+  src="/home/eminem.png"
+  alt="Eminem sticker"
+>
+<script>
+  const eminemSticker = document.querySelector('.eminem-sticker');
+  const eminemPage = document.querySelector('.page');
+  if (eminemSticker && eminemPage) eminemPage.appendChild(eminemSticker);
+</script>
 <script>
   const billieSticker = document.querySelector('.billie-sticker');
   const archivePage = document.querySelector('.page');
