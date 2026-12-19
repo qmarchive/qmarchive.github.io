@@ -964,7 +964,35 @@ a[href]:hover{font-weight:bold}
   height:auto;
   object-fit:contain;
   border:0;
+  pointer-events:auto;
+  cursor:pointer;
+}
+/* RACHEL HOVER SPEECH BUBBLE */
+.hero-image img.ross-cutout + .rachel-speech-bubble{
+  position:absolute;
+  right:175px;
+  bottom:190px;
+  z-index:10;
+  display:block;
+  padding:9px 13px;
+  border:2px solid var(--blue);
+  background:var(--paper);
+  color:var(--blue);
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  font-weight:bold;
+  white-space:nowrap;
+  box-shadow:3px 3px 0 var(--blue);
+  opacity:0;
+  visibility:hidden;
+  transform:translateY(5px);
+  transition:opacity .18s ease,transform .18s ease,visibility .18s ease;
   pointer-events:none;
+}
+.hero-image img.ross-cutout:hover + .rachel-speech-bubble{
+  opacity:1;
+  visibility:visible;
+  transform:translateY(0);
 }
 /* JOEY CUTOUT — HOME PAGE */
 .hero-image img.joey-cutout{
@@ -1050,6 +1078,11 @@ a[href]:hover{font-weight:bold}
   object-fit:contain;
   border:0;
   pointer-events:none;
+  transform-origin:center;
+  transition:transform .2s ease;
+}
+.hero-image img.ross-cutout:hover ~ img.rachel-light-sticker{
+  transform:scale(1.15);
 }
 /* radiohead sticker — hero window */
 .hero-image img.radiohead-sticker{
@@ -1622,6 +1655,7 @@ a[href]:hover{font-weight:bold}
       src="/home/home-rachel.png"
       alt="Rachel"
     >
+    <div class="rachel-speech-bubble">Oh, I'm sorry, did my back hurt your knife?</div>
     <img
       class="joey-cutout"
       src="/home/home-joey.png"
