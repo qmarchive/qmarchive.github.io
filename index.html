@@ -940,6 +940,21 @@ a[href]:hover{font-weight:bold}
 .audio-name:hover{font-weight:bold}
 .audio-nav:disabled{opacity:.35;cursor:default}
 
+/* BILLIE STICKER — FIXED LOWER-LEFT POSITION */
+.billie-sticker{
+  position:fixed;
+  left:0;
+  bottom:22px;
+  z-index:100005;
+  display:block;
+  width:150px;
+  max-width:150px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* =========================================================
    MUSIC PLAYER
 ========================================================= */
@@ -5381,6 +5396,12 @@ init();
 })();
 
 </script>
+
+<img
+  class="billie-sticker"
+  src="/home/billie.png"
+  alt="Billie Eilish sticker"
+>
 
 </body>
 </html>
