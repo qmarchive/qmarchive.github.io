@@ -956,11 +956,16 @@ a[href]:hover{font-weight:bold}
 }
 
 /* EMINEM STICKER — PAGE BOTTOM LEFT */
-.eminem-sticker{
+.eminem-sticker-clip{
   position:absolute;
   left:120px;
-  bottom:-50px;
+  bottom:0;
   z-index:100003;
+  width:217.5px;
+  overflow:hidden;
+  pointer-events:none;
+}
+.eminem-sticker{
   display:block;
   width:217.5px;
   max-width:217.5px;
@@ -968,7 +973,7 @@ a[href]:hover{font-weight:bold}
   object-fit:contain;
   border:0;
   pointer-events:none;
-  clip-path:inset(0 0 50px 0);
+  transform:translateY(50px);
 }
 
 /* =========================================================
@@ -5418,15 +5423,17 @@ init();
   src="/home/billie.png"
   alt="Billie Eilish sticker"
 >
-<img
-  class="eminem-sticker"
-  src="/home/eminem.png"
-  alt="Eminem sticker"
->
+<div class="eminem-sticker-clip">
+  <img
+    class="eminem-sticker"
+    src="/home/eminem.png"
+    alt="Eminem sticker"
+  >
+</div>
 <script>
-  const eminemSticker = document.querySelector('.eminem-sticker');
+  const eminemStickerClip = document.querySelector('.eminem-sticker-clip');
   const eminemPage = document.querySelector('.page');
-  if (eminemSticker && eminemPage) eminemPage.appendChild(eminemSticker);
+  if (eminemStickerClip && eminemPage) eminemPage.appendChild(eminemStickerClip);
 </script>
 <script>
   const billieSticker = document.querySelector('.billie-sticker');
