@@ -232,6 +232,7 @@ a[href]:hover{font-weight:bold}
 .browser{
   border:var(--border);background:var(--paper);box-shadow:5px 5px 0 var(--blue);margin-bottom:14px;
   position:relative;
+  z-index:100003;
 }
 .browser-top{
   min-height:39px;display:flex;align-items:center;justify-content:space-between;
@@ -1007,7 +1008,7 @@ a[href]:hover{font-weight:bold}
   left:-40px;
   top:-30px;
   transform:rotate(-15deg);
-  z-index:8;
+  z-index:100002;
   display:block;
   width:150px;
   max-width:150px;
@@ -1015,7 +1016,14 @@ a[href]:hover{font-weight:bold}
   height:auto;
   object-fit:contain;
   border:0;
-  pointer-events:none;
+  pointer-events:auto;
+  cursor:grab;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+}
+.hero-image img.break-rules-sticker:active{
+  cursor:grabbing;
 }
 /* RACHEL LIGHT STICKER — HOME PAGE */
 .hero-image img.rachel-light-sticker{
@@ -5195,6 +5203,119 @@ async function init(){
 }
 
 init();
+
+/* BREAK THE RULES — DRAG ANYWHERE, THEN RETURN HOME */
+(function(){
+  const sticker =
+    document.querySelector(".break-rules-sticker");
+
+  if(!sticker){
+    return;
+  }
+
+  let dragging = false;
+  let originParent = null;
+  let originNextSibling = null;
+  let pointerOffsetX = 0;
+  let pointerOffsetY = 0;
+
+  sticker.addEventListener("pointerdown",event=>{
+    if(event.button !== undefined && event.button !== 0){
+      return;
+    }
+
+    event.preventDefault();
+
+    const rect = sticker.getBoundingClientRect();
+
+    dragging = true;
+    originParent = sticker.parentNode;
+    originNextSibling = sticker.nextSibling;
+    pointerOffsetX = event.clientX - rect.left;
+    pointerOffsetY = event.clientY - rect.top;
+
+    document.body.appendChild(sticker);
+
+    sticker.style.position = "fixed";
+    sticker.style.left = rect.left + "px";
+    sticker.style.top = rect.top + "px";
+    sticker.style.right = "auto";
+    sticker.style.bottom = "auto";
+    sticker.style.width = rect.width + "px";
+    sticker.style.maxWidth = rect.width + "px";
+    sticker.style.margin = "0";
+    sticker.style.zIndex = "100002";
+    sticker.style.transform = "rotate(-15deg)";
+    sticker.style.transition = "none";
+    sticker.style.cursor = "grabbing";
+  });
+
+  document.addEventListener("pointermove",event=>{
+    if(!dragging){
+      return;
+    }
+
+    event.preventDefault();
+    sticker.style.left = (event.clientX - pointerOffsetX) + "px";
+    sticker.style.top = (event.clientY - pointerOffsetY) + "px";
+  },{passive:false});
+
+  function returnStickerHome(){
+    if(!dragging){
+      return;
+    }
+
+    dragging = false;
+
+    if(originParent){
+      originParent.insertBefore(
+        sticker,
+        originNextSibling && originNextSibling.parentNode === originParent
+          ? originNextSibling
+          : null
+      );
+    }
+
+    const draggedRect = sticker.getBoundingClientRect();
+
+    sticker.style.position = "";
+    sticker.style.left = "";
+    sticker.style.top = "";
+    sticker.style.right = "";
+    sticker.style.bottom = "";
+    sticker.style.width = "";
+    sticker.style.maxWidth = "";
+    sticker.style.margin = "";
+    sticker.style.zIndex = "";
+    sticker.style.cursor = "";
+    sticker.style.transition = "none";
+    sticker.style.transform = "rotate(-15deg)";
+
+    const homeRect = sticker.getBoundingClientRect();
+    const deltaX = draggedRect.left - homeRect.left;
+    const deltaY = draggedRect.top - homeRect.top;
+
+    sticker.style.transform =
+      "translate(" + deltaX + "px," + deltaY + "px) rotate(-15deg)";
+
+    void sticker.offsetWidth;
+
+    sticker.style.transition =
+      "transform 480ms cubic-bezier(.2,.8,.2,1)";
+    sticker.style.transform = "rotate(-15deg)";
+
+    window.setTimeout(()=>{
+      sticker.style.transition = "";
+      sticker.style.transform = "";
+    },500);
+
+    originParent = null;
+    originNextSibling = null;
+  }
+
+  document.addEventListener("pointerup",returnStickerHome);
+  document.addEventListener("pointercancel",returnStickerHome);
+})();
 
 </script>
 
