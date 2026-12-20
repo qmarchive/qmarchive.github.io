@@ -906,6 +906,21 @@ a[href]:hover{font-weight:bold}
   transform:translateY(100px);
 }
 
+/* SNAKE STICKER — RIGHT OF EMINEM */
+.snake-sticker{
+  position:absolute;
+  left:373.375px;
+  bottom:0;
+  z-index:100007;
+  display:block;
+  width:225px;
+  max-width:225px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* =========================================================
    MUSIC PLAYER
 ========================================================= */
@@ -5076,6 +5091,11 @@ init();
     alt="Eminem sticker"
   >
 </div>
+<img
+  class="snake-sticker"
+  src="/home/snake.png"
+  alt="Snake sticker"
+>
 <script>
   const eminemStickerClip = document.querySelector('.eminem-sticker-clip');
   const eminemPage = document.querySelector('.page');
