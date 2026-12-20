@@ -921,6 +921,21 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+/* XXXTENTACION STICKER — RIGHT OF SNAKE */
+.xxxtentaction-sticker{
+  position:absolute;
+  left:484.89375px;
+  bottom:25px;
+  z-index:100008;
+  display:block;
+  width:225px;
+  max-width:225px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* =========================================================
    MUSIC PLAYER
 ========================================================= */
@@ -5096,6 +5111,11 @@ init();
   src="/home/snake.png"
   alt="Snake sticker"
 >
+<img
+  class="xxxtentaction-sticker"
+  src="/home/xxxtentaction.png"
+  alt="xxxtentaction.png"
+>
 <script>
   const eminemStickerClip = document.querySelector('.eminem-sticker-clip');
   const eminemPage = document.querySelector('.page');
@@ -5110,6 +5130,11 @@ init();
   const snakeSticker = document.querySelector('.snake-sticker');
   const snakePage = document.querySelector('.page');
   if (snakeSticker && snakePage) snakePage.appendChild(snakeSticker);
+</script>
+<script>
+  const xxxtentactionSticker = document.querySelector('.xxxtentaction-sticker');
+  const xxxtentactionPage = document.querySelector('.page');
+  if (xxxtentactionSticker && xxxtentactionPage) xxxtentactionPage.appendChild(xxxtentactionSticker);
 </script>
 
 </body>
