@@ -936,6 +936,21 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+/* JUJU STICKER — RIGHT OF XXXTENTACION */
+.juju-sticker{
+  position:absolute;
+  left:686.14375px;
+  bottom:58px;
+  z-index:100009;
+  display:block;
+  width:225px;
+  max-width:225px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* =========================================================
    MUSIC PLAYER
 ========================================================= */
@@ -5116,6 +5131,11 @@ init();
   src="/home/xxxtentaction.png"
   alt="xxxtentaction.png"
 >
+<img
+  class="juju-sticker"
+  src="/home/juju.png"
+  alt="juju.png"
+>
 <script>
   const eminemStickerClip = document.querySelector('.eminem-sticker-clip');
   const eminemPage = document.querySelector('.page');
@@ -5135,6 +5155,11 @@ init();
   const xxxtentactionSticker = document.querySelector('.xxxtentaction-sticker');
   const xxxtentactionPage = document.querySelector('.page');
   if (xxxtentactionSticker && xxxtentactionPage) xxxtentactionPage.appendChild(xxxtentactionSticker);
+</script>
+<script>
+  const jujuSticker = document.querySelector('.juju-sticker');
+  const jujuPage = document.querySelector('.page');
+  if (jujuSticker && jujuPage) jujuPage.appendChild(jujuSticker);
 </script>
 
 </body>
