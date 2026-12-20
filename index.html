@@ -966,6 +966,21 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+/* YOLANDI STICKER — RIGHT OF BACHTUOC */
+.yolandi-sticker{
+  position:absolute;
+  left:914.375px;
+  bottom:67px;
+  z-index:100001;
+  display:block;
+  width:225px;
+  max-width:225px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* =========================================================
    MUSIC PLAYER
 ========================================================= */
@@ -5156,6 +5171,11 @@ init();
   src="/home/bachtuoc.png"
   alt="bachtuoc.png"
 >
+<img
+  class="yolandi-sticker"
+  src="/home/yolandi.png"
+  alt="yolandi.png"
+>
 <script>
   const eminemStickerClip = document.querySelector('.eminem-sticker-clip');
   const eminemPage = document.querySelector('.page');
@@ -5185,6 +5205,11 @@ init();
   const bachtuocSticker = document.querySelector('.bachtuoc-sticker');
   const bachtuocPage = document.querySelector('.page');
   if (bachtuocSticker && bachtuocPage) bachtuocPage.appendChild(bachtuocSticker);
+</script>
+<script>
+  const yolandiSticker = document.querySelector('.yolandi-sticker');
+  const yolandiPage = document.querySelector('.page');
+  if (yolandiSticker && yolandiPage) yolandiPage.appendChild(yolandiSticker);
 </script>
 
 </body>
