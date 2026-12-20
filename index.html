@@ -986,12 +986,27 @@ a[href]:hover{font-weight:bold}
 /* CHESTER STICKER — RIGHT OF YOLANDI */
 .chester-sticker{
   position:absolute;
-  left:993.625px;
-  bottom:-5px;
+  left:996.625px;
+  bottom:-11px;
   z-index:100000;
   display:block;
   width:202.5px;
   max-width:202.5px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
+/* MACGUN STICKER — RIGHT OF CHESTER */
+.macgun-sticker{
+  position:absolute;
+  left:1199.125px;
+  bottom:-11px;
+  z-index:99999;
+  display:block;
+  width:144px;
+  max-width:144px;
   height:auto;
   object-fit:contain;
   border:0;
@@ -5198,6 +5213,11 @@ init();
   src="/home/chester.png"
   alt="chester.png"
 >
+<img
+  class="macgun-sticker"
+  src="/home/macgun.png"
+  alt="macgun.png"
+>
 <script>
   const eminemStickerClip = document.querySelector('.eminem-sticker-clip');
   const eminemPage = document.querySelector('.page');
@@ -5237,6 +5257,11 @@ init();
   const chesterSticker = document.querySelector('.chester-sticker');
   const chesterPage = document.querySelector('.page');
   if (chesterSticker && chesterPage) chesterPage.appendChild(chesterSticker);
+</script>
+<script>
+  const macgunSticker = document.querySelector('.macgun-sticker');
+  const macgunPage = document.querySelector('.page');
+  if (macgunSticker && macgunPage) macgunPage.appendChild(macgunSticker);
 </script>
 
 </body>
