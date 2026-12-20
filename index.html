@@ -981,6 +981,21 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+/* ANOTHERDAY STICKER — BETWEEN BACHTUOC AND YOLANDI */
+.anotherday-sticker{
+  position:absolute;
+  left:778.125px;
+  bottom:67px;
+  z-index:100010;
+  display:block;
+  width:144px;
+  max-width:144px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 
 
 /* CHESTER STICKER — RIGHT OF YOLANDI */
@@ -5209,6 +5224,11 @@ init();
   alt="yolandi.png"
 >
 <img
+  class="anotherday-sticker"
+  src="/home/anotherday.png"
+  alt="anotherday.png"
+>
+<img
   class="chester-sticker"
   src="/home/chester.png"
   alt="chester.png"
@@ -5252,6 +5272,11 @@ init();
   const yolandiSticker = document.querySelector('.yolandi-sticker');
   const yolandiPage = document.querySelector('.page');
   if (yolandiSticker && yolandiPage) yolandiPage.appendChild(yolandiSticker);
+</script>
+<script>
+  const anotherdaySticker = document.querySelector('.anotherday-sticker');
+  const anotherdayPage = document.querySelector('.page');
+  if (anotherdaySticker && anotherdayPage) anotherdayPage.appendChild(anotherdaySticker);
 </script>
 <script>
   const chesterSticker = document.querySelector('.chester-sticker');
