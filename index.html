@@ -981,6 +981,23 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+
+
+/* CHESTER STICKER — RIGHT OF YOLANDI */
+.chester-sticker{
+  position:absolute;
+  left:975.625px;
+  bottom:17px;
+  z-index:100000;
+  display:block;
+  width:225px;
+  max-width:225px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* =========================================================
    MUSIC PLAYER
 ========================================================= */
@@ -5176,6 +5193,11 @@ init();
   src="/home/yolandi.png"
   alt="yolandi.png"
 >
+<img
+  class="chester-sticker"
+  src="/home/chester.png"
+  alt="chester.png"
+>
 <script>
   const eminemStickerClip = document.querySelector('.eminem-sticker-clip');
   const eminemPage = document.querySelector('.page');
@@ -5210,6 +5232,11 @@ init();
   const yolandiSticker = document.querySelector('.yolandi-sticker');
   const yolandiPage = document.querySelector('.page');
   if (yolandiSticker && yolandiPage) yolandiPage.appendChild(yolandiSticker);
+</script>
+<script>
+  const chesterSticker = document.querySelector('.chester-sticker');
+  const chesterPage = document.querySelector('.page');
+  if (chesterSticker && chesterPage) chesterPage.appendChild(chesterSticker);
 </script>
 
 </body>
