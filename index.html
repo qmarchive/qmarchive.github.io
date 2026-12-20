@@ -951,6 +951,21 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+/* BACHTUOC STICKER — RIGHT OF JUJU */
+.bachtuoc-sticker{
+  position:absolute;
+  left:761.875px;
+  bottom:67px;
+  z-index:100002;
+  display:block;
+  width:225px;
+  max-width:225px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* =========================================================
    MUSIC PLAYER
 ========================================================= */
@@ -5136,6 +5151,11 @@ init();
   src="/home/juju.png"
   alt="juju.png"
 >
+<img
+  class="bachtuoc-sticker"
+  src="/home/bachtuoc.png"
+  alt="bachtuoc.png"
+>
 <script>
   const eminemStickerClip = document.querySelector('.eminem-sticker-clip');
   const eminemPage = document.querySelector('.page');
@@ -5160,6 +5180,11 @@ init();
   const jujuSticker = document.querySelector('.juju-sticker');
   const jujuPage = document.querySelector('.page');
   if (jujuSticker && jujuPage) jujuPage.appendChild(jujuSticker);
+</script>
+<script>
+  const bachtuocSticker = document.querySelector('.bachtuoc-sticker');
+  const bachtuocPage = document.querySelector('.page');
+  if (bachtuocSticker && bachtuocPage) bachtuocPage.appendChild(bachtuocSticker);
 </script>
 
 </body>
