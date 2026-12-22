@@ -870,6 +870,22 @@ a[href]:hover{font-weight:bold}
   transform:translateY(8px);
 }
 
+
+/* BACHTUOC2 STICKER — BEHIND BILLIE */
+.bachtuoc2-sticker{
+  position:absolute;
+  left:-35px;
+  bottom:0;
+  z-index:100004;
+  display:block;
+  width:225px;
+  max-width:225px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* RICK STICKER — PAGE BOTTOM BETWEEN BILLIE AND EMINEM */
 .rick-sticker{
   position:absolute;
@@ -5187,6 +5203,11 @@ init();
   alt="Billie Eilish sticker"
 >
 <img
+  class="bachtuoc2-sticker"
+  src="/home/bachtuoc2.png"
+  alt="bachtuoc2.png"
+>
+<img
   class="rick-sticker"
   src="/home/rick.png"
   alt="Rick sticker"
@@ -5247,6 +5268,11 @@ init();
   const billieSticker = document.querySelector('.billie-sticker');
   const archivePage = document.querySelector('.page');
   if (billieSticker && archivePage) archivePage.appendChild(billieSticker);
+</script>
+<script>
+  const bachtuoc2Sticker = document.querySelector('.bachtuoc2-sticker');
+  const bachtuoc2Page = document.querySelector('.page');
+  if (bachtuoc2Sticker && bachtuoc2Page) bachtuoc2Page.appendChild(bachtuoc2Sticker);
 </script>
 <script>
   const snakeSticker = document.querySelector('.snake-sticker');
