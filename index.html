@@ -427,6 +427,23 @@ a[href]:hover{font-weight:bold}
   position:relative;z-index:3;display:block;width:94%;height:200px;object-fit:contain;
   object-position:center bottom;border:0;border-radius:0;transform:scale(.98);transform-origin:center bottom;background:transparent;
 }
+/* Layered 2.5D profile avatar */
+.profile-image.avatar-3d{isolation:isolate;perspective:900px;touch-action:pan-y;}
+.profile-image.avatar-3d .avatar-layer{
+  position:absolute;inset:0;width:94%;height:200px;margin:auto;object-fit:contain;
+  object-position:center bottom;border:0;border-radius:0;background:transparent;
+  pointer-events:none;user-select:none;will-change:transform,filter;
+  transform:translate3d(var(--avatar-x,0px),var(--avatar-y,0px),0) rotate(var(--avatar-r,0deg)) scale(.98);
+  filter:drop-shadow(0 3px 2px rgba(25,35,30,.12));
+  transition:transform .22s ease-out,filter .22s ease-out;
+}
+.profile-image.avatar-3d .avatar-body{z-index:1;--avatar-depth:.25;}
+.profile-image.avatar-3d .avatar-head{z-index:2;--avatar-depth:.65;}
+.profile-image.avatar-3d .avatar-helmet{z-index:3;--avatar-depth:.9;}
+.profile-image.avatar-3d .avatar-eyes{z-index:4;--avatar-depth:1.15;}
+.profile-image.avatar-3d .avatar-muzzle{z-index:5;--avatar-depth:1.35;}
+.profile-image.avatar-3d.is-moving .avatar-layer{transition:transform .08s linear,filter .08s linear;}
+@media(prefers-reduced-motion:reduce){.profile-image.avatar-3d .avatar-layer{transition:none!important;}}
 .profile-caption{padding:9px 10px;text-align:center;font-size:11px;font-weight:bold}
 .nav-list{padding:8px}
 .nav-list a{
@@ -1347,6 +1364,7 @@ a[href]:hover{font-weight:bold}
   }
   .profile-image{height:190px}
   .profile-image img{height:185px;transform:scale(.98)}
+  .profile-image.avatar-3d .avatar-layer{height:185px;width:94%;}
 }
 @media(max-width:850px){
   .ross-cutout,.joey-cutout{display:none}
@@ -1395,6 +1413,7 @@ a[href]:hover{font-weight:bold}
   .left{margin-bottom:16px;height:auto}
   .profile-image{height:230px}
   .profile-image img{width:88%;height:225px;transform:scale(.98)}
+  .profile-image.avatar-3d .avatar-layer{width:88%;height:225px;}
   .nav-list{display:grid;grid-template-columns:repeat(2,1fr)}
   .archive-grid{grid-template-columns:1fr}
   .photos-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -1506,6 +1525,7 @@ a[href]:hover{font-weight:bold}
     height:210px;
     transform:scale(.98);
   }
+  .profile-image.avatar-3d .avatar-layer{height:210px;width:88%;}
 
   .audio-name{
     font-size:9px;
@@ -1690,8 +1710,12 @@ a[href]:hover{font-weight:bold}
     </div>
   </div>
 
-  <div class="profile-image">
-    <img src="/home/home-profile.png" alt="Quốc Mạnh">
+  <div class="profile-image avatar-3d" id="profileAvatar" aria-label="Avatar Quốc Mạnh">
+    <img class="avatar-layer avatar-body" src="/assets/avatar/body.png" alt="" draggable="false">
+    <img class="avatar-layer avatar-head" src="/assets/avatar/head.png" alt="" draggable="false">
+    <img class="avatar-layer avatar-helmet" src="/assets/avatar/helmet.png" alt="" draggable="false">
+    <img class="avatar-layer avatar-eyes" src="/assets/avatar/eyes.png" alt="" draggable="false">
+    <img class="avatar-layer avatar-muzzle" src="/assets/avatar/muzzle.png" alt="" draggable="false">
   </div>
 
   <div class="profile-caption">A PERSONAL ARCHIVE</div>
@@ -5467,5 +5491,36 @@ init();
   if (gocphaiSticker && gocphaiPage) gocphaiPage.appendChild(gocphaiSticker);
 </script>
 
+<script>
+(() => {
+  const avatar = document.getElementById('profileAvatar');
+  if (!avatar) return;
+  const layers = avatar.querySelectorAll('.avatar-layer');
+  const reset = () => {
+    avatar.classList.remove('is-moving');
+    layers.forEach(layer => {
+      layer.style.setProperty('--avatar-x', '0px');
+      layer.style.setProperty('--avatar-y', '0px');
+      layer.style.setProperty('--avatar-r', '0deg');
+    });
+  };
+  const move = (clientX, clientY) => {
+    const rect = avatar.getBoundingClientRect();
+    const nx = Math.max(-1, Math.min(1, (clientX - rect.left - rect.width / 2) / (rect.width / 2)));
+    const ny = Math.max(-1, Math.min(1, (clientY - rect.top - rect.height / 2) / (rect.height / 2)));
+    avatar.classList.add('is-moving');
+    layers.forEach(layer => {
+      const depth = parseFloat(getComputedStyle(layer).getPropertyValue('--avatar-depth')) || .5;
+      layer.style.setProperty('--avatar-x', `${(-nx * depth * 3.2).toFixed(2)}px`);
+      layer.style.setProperty('--avatar-y', `${(-ny * depth * 2.4).toFixed(2)}px`);
+      layer.style.setProperty('--avatar-r', `${(nx * depth * .65).toFixed(2)}deg`);
+    });
+  };
+  avatar.addEventListener('pointermove', event => move(event.clientX, event.clientY));
+  avatar.addEventListener('pointerleave', reset);
+  avatar.addEventListener('pointercancel', reset);
+  avatar.addEventListener('touchend', reset, {passive:true});
+})();
+</script>
 </body>
 </html>
