@@ -1033,7 +1033,7 @@ a[href]:hover{font-weight:bold}
 .anotherday-sticker{
   position:absolute;
   left:538.125px;
-  bottom:-2px;
+  bottom:2px;
   z-index:100010;
   display:block;
   width:123.462px;
@@ -1045,6 +1045,21 @@ a[href]:hover{font-weight:bold}
 }
 
 
+
+/* GREENSTAR STICKER — BETWEEN BACHTUOC AND YOLANDI */
+.greenstar-sticker{
+  position:absolute;
+  left:780px;
+  bottom:0;
+  z-index:100005;
+  display:block;
+  width:144px;
+  max-width:144px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
 
 /* CHESTER STICKER — RIGHT OF YOLANDI */
 .chester-sticker{
@@ -5292,6 +5307,11 @@ init();
   alt="anotherday.png"
 >
 <img
+  class="greenstar-sticker"
+  src="/home/greenstar.png"
+  alt="greenstar.png"
+>
+<img
   class="chester-sticker"
   src="/home/chester.png"
   alt="chester.png"
@@ -5355,6 +5375,11 @@ init();
   const anotherdaySticker = document.querySelector('.anotherday-sticker');
   const anotherdayPage = document.querySelector('.page');
   if (anotherdaySticker && anotherdayPage) anotherdayPage.appendChild(anotherdaySticker);
+</script>
+<script>
+  const greenstarSticker = document.querySelector('.greenstar-sticker');
+  const greenstarPage = document.querySelector('.page');
+  if (greenstarSticker && greenstarPage) greenstarPage.appendChild(greenstarSticker);
 </script>
 <script>
   const chesterSticker = document.querySelector('.chester-sticker');
