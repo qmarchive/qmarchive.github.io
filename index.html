@@ -1076,15 +1076,60 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+/* COCA STICKER — BETWEEN YOLANDI AND CHESTER */
+.coca-sticker{
+  position:absolute;
+  left:930px;
+  bottom:-11px;
+  z-index:100005;
+  display:block;
+  width:123.462px;
+  max-width:123.462px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
+/* MP3 STICKER — BETWEEN JUJU AND BACHTUOC */
+.mp3-sticker{
+  position:absolute;
+  left:670px;
+  bottom:67px;
+  z-index:100010;
+  display:block;
+  width:123.462px;
+  max-width:123.462px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
+/* GOCPHAI STICKER — RIGHT OF MACGUN */
+.gocphai-sticker{
+  position:absolute;
+  left:1270px;
+  bottom:-11px;
+  z-index:0;
+  display:block;
+  width:225px;
+  max-width:225px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* MACGUN STICKER — RIGHT OF CHESTER */
 .macgun-sticker{
   position:absolute;
-  left:1134.125px;
+  left:1119.125px;
   bottom:-11px;
   z-index:100007;
   display:block;
-  width:144px;
-  max-width:144px;
+  width:136.8px;
+  max-width:136.8px;
   height:auto;
   object-fit:contain;
   border:0;
@@ -5321,6 +5366,21 @@ init();
   src="/home/macgun.png"
   alt="macgun.png"
 >
+<img
+  class="coca-sticker"
+  src="/home/coca.png"
+  alt="coca.png"
+>
+<img
+  class="mp3-sticker"
+  src="/home/mp3.png"
+  alt="mp3.png"
+>
+<img
+  class="gocphai-sticker"
+  src="/home/gocphai.png"
+  alt="gocphai.png"
+>
 <script>
   const eminemStickerClip = document.querySelector('.eminem-sticker-clip');
   const eminemPage = document.querySelector('.page');
@@ -5390,6 +5450,21 @@ init();
   const macgunSticker = document.querySelector('.macgun-sticker');
   const macgunPage = document.querySelector('.page');
   if (macgunSticker && macgunPage) macgunPage.appendChild(macgunSticker);
+</script>
+<script>
+  const cocaSticker = document.querySelector('.coca-sticker');
+  const cocaPage = document.querySelector('.page');
+  if (cocaSticker && cocaPage) cocaPage.appendChild(cocaSticker);
+</script>
+<script>
+  const mp3Sticker = document.querySelector('.mp3-sticker');
+  const mp3Page = document.querySelector('.page');
+  if (mp3Sticker && mp3Page) mp3Page.appendChild(mp3Sticker);
+</script>
+<script>
+  const gocphaiSticker = document.querySelector('.gocphai-sticker');
+  const gocphaiPage = document.querySelector('.page');
+  if (gocphaiSticker && gocphaiPage) gocphaiPage.appendChild(gocphaiSticker);
 </script>
 
 </body>
