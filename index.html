@@ -924,6 +924,21 @@ a[href]:hover{font-weight:bold}
   transform:translateY(100px);
 }
 
+/* LUOIHO STICKER — BETWEEN EMINEM AND SNAKE */
+.luoiho-sticker{
+  position:absolute;
+  left:216px;
+  bottom:0;
+  z-index:100002;
+  display:block;
+  width:228.375px;
+  max-width:228.375px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* SNAKE STICKER — RIGHT OF EMINEM */
 .snake-sticker{
   position:absolute;
@@ -5222,6 +5237,11 @@ init();
   >
 </div>
 <img
+  class="luoiho-sticker"
+  src="/home/luoiho.png"
+  alt="Luoiho sticker"
+>
+<img
   class="snake-sticker"
   src="/home/snake.png"
   alt="Snake sticker"
@@ -5275,6 +5295,11 @@ init();
   const bachtuoc2Sticker = document.querySelector('.bachtuoc2-sticker');
   const bachtuoc2Page = document.querySelector('.page');
   if (bachtuoc2Sticker && bachtuoc2Page) bachtuoc2Page.appendChild(bachtuoc2Sticker);
+</script>
+<script>
+  const luoihoSticker = document.querySelector('.luoiho-sticker');
+  const luoihoPage = document.querySelector('.page');
+  if (luoihoSticker && luoihoPage) luoihoPage.appendChild(luoihoSticker);
 </script>
 <script>
   const snakeSticker = document.querySelector('.snake-sticker');
