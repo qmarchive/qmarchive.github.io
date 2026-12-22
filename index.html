@@ -969,6 +969,21 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+/* REDFIRE STICKER — BETWEEN SNAKE AND XXXTENTACION */
+.redfire-sticker{
+  position:absolute;
+  left:413.5px;
+  bottom:0;
+  z-index:0;
+  display:block;
+  width:144px;
+  max-width:144px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* JUJU STICKER — RIGHT OF XXXTENTACION */
 .juju-sticker{
   position:absolute;
@@ -5252,6 +5267,11 @@ init();
   alt="xxxtentaction.png"
 >
 <img
+  class="redfire-sticker"
+  src="/home/redfire.png"
+  alt="redfire.png"
+>
+<img
   class="juju-sticker"
   src="/home/juju.png"
   alt="juju.png"
@@ -5310,6 +5330,11 @@ init();
   const xxxtentactionSticker = document.querySelector('.xxxtentaction-sticker');
   const xxxtentactionPage = document.querySelector('.page');
   if (xxxtentactionSticker && xxxtentactionPage) xxxtentactionPage.appendChild(xxxtentactionSticker);
+</script>
+<script>
+  const redfireSticker = document.querySelector('.redfire-sticker');
+  const redfirePage = document.querySelector('.page');
+  if (redfireSticker && redfirePage) redfirePage.appendChild(redfireSticker);
 </script>
 <script>
   const jujuSticker = document.querySelector('.juju-sticker');
