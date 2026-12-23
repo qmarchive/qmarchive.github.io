@@ -1000,6 +1000,21 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+/* VUONGMIEN STICKER — ABOVE JUJU */
+.vuongmien-sticker{
+  position:absolute;
+  left:627px;
+  bottom:220px;
+  z-index:100010;
+  display:block;
+  width:87.7893781665375px;
+  max-width:87.7893781665375px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* JUJU STICKER — RIGHT OF XXXTENTACION */
 .juju-sticker{
   position:absolute;
@@ -1077,6 +1092,21 @@ a[href]:hover{font-weight:bold}
 
 
 
+/* LAVANGROI STICKER — BEHIND GREENSTAR */
+.lavangroi-sticker{
+  position:absolute;
+  left:766px;
+  bottom:70px;
+  z-index:99999;
+  display:block;
+  width:144px;
+  max-width:144px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* GREENSTAR STICKER — BETWEEN BACHTUOC AND YOLANDI */
 .greenstar-sticker{
   position:absolute;
@@ -1086,6 +1116,21 @@ a[href]:hover{font-weight:bold}
   display:block;
   width:116.28px;
   max-width:116.28px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
+/* DISCOBALL STICKER — BETWEEN YOLANDI AND CHESTER */
+.discoball-sticker{
+  position:absolute;
+  left:925px;
+  bottom:-27px;
+  z-index:100001;
+  display:block;
+  width:144px;
+  max-width:144px;
   height:auto;
   object-fit:contain;
   border:0;
@@ -1110,8 +1155,8 @@ a[href]:hover{font-weight:bold}
 /* COCA STICKER — BETWEEN YOLANDI AND CHESTER */
 .coca-sticker{
   position:absolute;
-  left:983px;
-  bottom:42px;
+  left:988px;
+  bottom:47px;
   z-index:100007;
   display:block;
   width:87.7893781665375px;
@@ -1168,6 +1213,21 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+/* GOCPHAI2 STICKER — IN FRONT OF GOCPHAI, ABOVE LANA */
+.gocphai2-sticker{
+  position:absolute;
+  left:1270px;
+  bottom:-11px;
+  z-index:100009;
+  display:block;
+  width:225px;
+  max-width:225px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* RUYBANG STICKER — ABOVE GOCPHAI */
 .ruybang-sticker{
   position:absolute;
@@ -1183,10 +1243,25 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+/* MICRO STICKER — BETWEEN CHESTER AND LANA, BELOW CHESTER */
+.micro-sticker{
+  position:absolute;
+  left:1110px;
+  bottom:-27px;
+  z-index:99999;
+  display:block;
+  width:144px;
+  max-width:144px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* MACGUN STICKER — RIGHT OF CHESTER */
 .macgun-sticker{
   position:absolute;
-  left:1119.125px;
+  left:1124.125px;
   bottom:-11px;
   z-index:100007;
   display:block;
@@ -5404,6 +5479,11 @@ init();
   alt="juju.png"
 >
 <img
+  class="vuongmien-sticker"
+  src="/home/vuongmien.png"
+  alt="vuongmien.png"
+>
+<img
   class="backgroundjuju-sticker"
   src="/home/backgroundjuju.png"
   alt="backgroundjuju.png"
@@ -5424,14 +5504,29 @@ init();
   alt="anotherday.png"
 >
 <img
+  class="lavangroi-sticker"
+  src="/home/lavangroi.png"
+  alt="lavangroi.png"
+>
+<img
   class="greenstar-sticker"
   src="/home/greenstar.png"
   alt="greenstar.png"
 >
 <img
+  class="discoball-sticker"
+  src="/home/discoball.png"
+  alt="discoball.png"
+>
+<img
   class="chester-sticker"
   src="/home/chester.png"
   alt="chester.png"
+>
+<img
+  class="micro-sticker"
+  src="/home/micro.png"
+  alt="micro.png"
 >
 <img
   class="macgun-sticker"
@@ -5452,6 +5547,11 @@ init();
   class="gocphai-sticker"
   src="/home/gocphai.png"
   alt="gocphai.png"
+>
+<img
+  class="gocphai2-sticker"
+  src="/home/gocphai2.png"
+  alt="gocphai2.png"
 >
 <img
   class="lanadelray-sticker"
@@ -5504,6 +5604,11 @@ init();
   if (jujuSticker && jujuPage) jujuPage.appendChild(jujuSticker);
 </script>
 <script>
+  const vuongmienSticker = document.querySelector('.vuongmien-sticker');
+  const vuongmienPage = document.querySelector('.page');
+  if (vuongmienSticker && vuongmienPage) vuongmienPage.appendChild(vuongmienSticker);
+</script>
+<script>
   const bachtuocSticker = document.querySelector('.bachtuoc-sticker');
   const bachtuocPage = document.querySelector('.page');
   if (bachtuocSticker && bachtuocPage) bachtuocPage.appendChild(bachtuocSticker);
@@ -5519,14 +5624,29 @@ init();
   if (anotherdaySticker && anotherdayPage) anotherdayPage.appendChild(anotherdaySticker);
 </script>
 <script>
+  const lavangroiSticker = document.querySelector('.lavangroi-sticker');
+  const lavangroiPage = document.querySelector('.page');
+  if (lavangroiSticker && lavangroiPage) lavangroiPage.appendChild(lavangroiSticker);
+</script>
+<script>
   const greenstarSticker = document.querySelector('.greenstar-sticker');
   const greenstarPage = document.querySelector('.page');
   if (greenstarSticker && greenstarPage) greenstarPage.appendChild(greenstarSticker);
 </script>
 <script>
+  const discoballSticker = document.querySelector('.discoball-sticker');
+  const discoballPage = document.querySelector('.page');
+  if (discoballSticker && discoballPage) discoballPage.appendChild(discoballSticker);
+</script>
+<script>
   const chesterSticker = document.querySelector('.chester-sticker');
   const chesterPage = document.querySelector('.page');
   if (chesterSticker && chesterPage) chesterPage.appendChild(chesterSticker);
+</script>
+<script>
+  const microSticker = document.querySelector('.micro-sticker');
+  const microPage = document.querySelector('.page');
+  if (microSticker && microPage) microPage.appendChild(microSticker);
 </script>
 <script>
   const macgunSticker = document.querySelector('.macgun-sticker');
@@ -5547,6 +5667,11 @@ init();
   const gocphaiSticker = document.querySelector('.gocphai-sticker');
   const gocphaiPage = document.querySelector('.page');
   if (gocphaiSticker && gocphaiPage) gocphaiPage.appendChild(gocphaiSticker);
+</script>
+<script>
+  const gocphai2Sticker = document.querySelector('.gocphai2-sticker');
+  const gocphai2Page = document.querySelector('.page');
+  if (gocphai2Sticker && gocphai2Page) gocphai2Page.appendChild(gocphai2Sticker);
 </script>
 <script>
   const backgroundbillieSticker = document.querySelector('.backgroundbillie-sticker');
