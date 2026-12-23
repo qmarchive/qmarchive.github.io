@@ -946,7 +946,13 @@ a[href]:hover{font-weight:bold}
   z-index:100003;
   width:235.22625px;
   overflow:hidden;
-  pointer-events:none;
+  pointer-events:auto;
+  transform:scale(1);
+  transform-origin:center bottom;
+  transition:transform .35s ease-in-out;
+}
+.eminem-sticker-clip:hover{
+  transform:scale(1.12);
 }
 .eminem-sticker{
   display:block;
