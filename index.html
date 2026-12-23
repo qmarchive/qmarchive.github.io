@@ -908,7 +908,7 @@ a[href]:hover{font-weight:bold}
 
 @keyframes bachtuoc2Breathing{
   0%,100%{transform:scale(1);}
-  50%{transform:scale(.88);}
+  50%{transform:scale(1.12);}
 }
 
 /* RICK STICKER — PAGE BOTTOM BETWEEN BILLIE AND EMINEM */
@@ -975,6 +975,13 @@ a[href]:hover{font-weight:bold}
   object-fit:contain;
   border:0;
   pointer-events:none;
+  transform-origin:center center;
+  animation:snakeBreathing 4s ease-in-out infinite;
+}
+
+@keyframes snakeBreathing{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(.97);}
 }
 
 /* XXXTENTACION STICKER — RIGHT OF SNAKE */
@@ -1158,6 +1165,13 @@ a[href]:hover{font-weight:bold}
   object-fit:contain;
   border:0;
   pointer-events:none;
+  transform-origin:center center;
+  animation:discoballRotate 24s linear infinite;
+}
+
+@keyframes discoballRotate{
+  from{transform:rotate(0deg);}
+  to{transform:rotate(360deg);}
 }
 
 /* CHESTER STICKER — RIGHT OF YOLANDI */
@@ -1204,6 +1218,13 @@ a[href]:hover{font-weight:bold}
   object-fit:contain;
   border:0;
   pointer-events:none;
+  transform-origin:center center;
+  animation:mp3Tilt 3.5s ease-in-out infinite;
+}
+
+@keyframes mp3Tilt{
+  0%,100%{transform:rotate(-8deg);}
+  50%{transform:rotate(8deg);}
 }
 
 /* GOCPHAI STICKER — RIGHT OF MACGUN */
