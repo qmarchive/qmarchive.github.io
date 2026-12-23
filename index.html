@@ -869,10 +869,22 @@ a[href]:hover{font-weight:bold}
   height:auto;
   object-fit:contain;
   border:0;
-  pointer-events:none;
+  pointer-events:auto;
+  scale:1;
+  transition:scale .35s ease-in-out;
   transform:translateY(8px);
 }
 
+
+
+/* CHARACTER STICKER HOVER SCALE */
+.billie-sticker:hover,
+.xxxtentaction-sticker:hover,
+.lanadelray-sticker:hover,
+.chester-sticker:hover,
+.yolandi-sticker:hover{
+  scale:1.12;
+}
 
 /* BACKGROUND BILLIE STICKER — LOWEST LAYER */
 .backgroundbillie-sticker{
@@ -996,7 +1008,9 @@ a[href]:hover{font-weight:bold}
   height:auto;
   object-fit:contain;
   border:0;
-  pointer-events:none;
+  pointer-events:auto;
+  scale:1;
+  transition:scale .35s ease-in-out;
 }
 
 /* REDFIRE STICKER — BETWEEN SNAKE AND XXXTENTACION */
@@ -1027,6 +1041,8 @@ a[href]:hover{font-weight:bold}
   object-fit:contain;
   border:0;
   pointer-events:none;
+  translate:0 0;
+  transition:translate .35s ease-in-out;
   transform:rotate(-25deg);
 }
 
@@ -1057,7 +1073,11 @@ a[href]:hover{font-weight:bold}
   height:auto;
   object-fit:contain;
   border:0;
-  pointer-events:none;
+  pointer-events:auto;
+}
+
+.juju-sticker:hover ~ .vuongmien-sticker{
+  translate:0 -15px;
 }
 
 /* BACKGROUND JUJU STICKER — BETWEEN JUJU AND BACHTUOC */
@@ -1102,7 +1122,9 @@ a[href]:hover{font-weight:bold}
   height:auto;
   object-fit:contain;
   border:0;
-  pointer-events:none;
+  pointer-events:auto;
+  scale:1;
+  transition:scale .35s ease-in-out;
 }
 
 /* ANOTHERDAY STICKER — BETWEEN BACHTUOC AND YOLANDI */
@@ -1186,7 +1208,9 @@ a[href]:hover{font-weight:bold}
   height:auto;
   object-fit:contain;
   border:0;
-  pointer-events:none;
+  pointer-events:auto;
+  scale:1;
+  transition:scale .35s ease-in-out;
 }
 
 /* COCA STICKER — BETWEEN YOLANDI AND CHESTER */
@@ -1254,7 +1278,9 @@ a[href]:hover{font-weight:bold}
   height:auto;
   object-fit:contain;
   border:0;
-  pointer-events:none;
+  pointer-events:auto;
+  scale:1;
+  transition:scale .35s ease-in-out;
 }
 
 /* GOCPHAI2 STICKER — IN FRONT OF GOCPHAI, ABOVE LANA */
