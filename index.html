@@ -873,6 +873,21 @@ a[href]:hover{font-weight:bold}
 }
 
 
+/* BACKGROUND BILLIE STICKER — LOWEST LAYER */
+.backgroundbillie-sticker{
+  position:absolute;
+  left:-3px;
+  bottom:36px;
+  z-index:-1;
+  display:block;
+  width:248.0625px;
+  max-width:248.0625px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* BACHTUOC2 STICKER — LOWEST LAYER */
 .bachtuoc2-sticker{
   position:absolute;
@@ -999,6 +1014,21 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+/* BACKGROUND JUJU STICKER — BETWEEN JUJU AND BACHTUOC */
+.backgroundjuju-sticker{
+  position:absolute;
+  left:630px;
+  bottom:67px;
+  z-index:0;
+  display:block;
+  width:225px;
+  max-width:225px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* BACHTUOC STICKER — RIGHT OF JUJU */
 .bachtuoc-sticker{
   position:absolute;
@@ -1112,6 +1142,36 @@ a[href]:hover{font-weight:bold}
   left:1270px;
   bottom:-11px;
   z-index:0;
+  display:block;
+  width:225px;
+  max-width:225px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
+/* LANA DEL REY STICKER — IN FRONT OF GOCPHAI */
+.lanadelray-sticker{
+  position:absolute;
+  left:1270px;
+  bottom:-11px;
+  z-index:2;
+  display:block;
+  width:225px;
+  max-width:225px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
+/* RUYBANG STICKER — ABOVE GOCPHAI */
+.ruybang-sticker{
+  position:absolute;
+  left:1270px;
+  bottom:214px;
+  z-index:2;
   display:block;
   width:225px;
   max-width:225px;
@@ -5295,6 +5355,11 @@ init();
   alt="Billie Eilish sticker"
 >
 <img
+  class="backgroundbillie-sticker"
+  src="/home/backgroundbillie.png"
+  alt="backgroundbillie.png"
+>
+<img
   class="bachtuoc2-sticker"
   src="/home/bachtuoc2.png"
   alt="bachtuoc2.png"
@@ -5335,6 +5400,11 @@ init();
   class="juju-sticker"
   src="/home/juju.png"
   alt="juju.png"
+>
+<img
+  class="backgroundjuju-sticker"
+  src="/home/backgroundjuju.png"
+  alt="backgroundjuju.png"
 >
 <img
   class="bachtuoc-sticker"
@@ -5380,6 +5450,16 @@ init();
   class="gocphai-sticker"
   src="/home/gocphai.png"
   alt="gocphai.png"
+>
+<img
+  class="lanadelray-sticker"
+  src="/home/lanadelray.png"
+  alt="lanadelray.png"
+>
+<img
+  class="ruybang-sticker"
+  src="/home/ruybang.png"
+  alt="ruybang.png"
 >
 <script>
   const eminemStickerClip = document.querySelector('.eminem-sticker-clip');
@@ -5465,6 +5545,26 @@ init();
   const gocphaiSticker = document.querySelector('.gocphai-sticker');
   const gocphaiPage = document.querySelector('.page');
   if (gocphaiSticker && gocphaiPage) gocphaiPage.appendChild(gocphaiSticker);
+</script>
+<script>
+  const backgroundbillieSticker = document.querySelector('.backgroundbillie-sticker');
+  const backgroundbilliePage = document.querySelector('.page');
+  if (backgroundbillieSticker && backgroundbilliePage) backgroundbilliePage.appendChild(backgroundbillieSticker);
+</script>
+<script>
+  const backgroundjujuSticker = document.querySelector('.backgroundjuju-sticker');
+  const backgroundjujuPage = document.querySelector('.page');
+  if (backgroundjujuSticker && backgroundjujuPage) backgroundjujuPage.appendChild(backgroundjujuSticker);
+</script>
+<script>
+  const lanadelraySticker = document.querySelector('.lanadelray-sticker');
+  const lanadelrayPage = document.querySelector('.page');
+  if (lanadelraySticker && lanadelrayPage) lanadelrayPage.appendChild(lanadelraySticker);
+</script>
+<script>
+  const ruybangSticker = document.querySelector('.ruybang-sticker');
+  const ruybangPage = document.querySelector('.page');
+  if (ruybangSticker && ruybangPage) ruybangPage.appendChild(ruybangSticker);
 </script>
 
 </body>
