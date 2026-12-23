@@ -861,8 +861,8 @@ a[href]:hover{font-weight:bold}
 .quocmanhshadow-sticker{
   position:absolute;
   left:127px;
-  top:410px;
-  z-index:100004;
+  top:416px;
+  z-index:100000;
   display:block;
   width:174.25px;
   max-width:174.25px;
@@ -886,6 +886,13 @@ a[href]:hover{font-weight:bold}
   border:0;
   pointer-events:none;
   transform:rotate(10deg);
+  transform-origin:center center;
+  animation:quocmanhbirdTilt 3.5s ease-in-out infinite;
+}
+
+@keyframes quocmanhbirdTilt{
+  0%,100%{transform:rotate(2deg);}
+  50%{transform:rotate(18deg);}
 }
 
 /* BILLIE STICKER — PAGE BOTTOM LEFT */
@@ -1565,8 +1572,8 @@ a[href]:hover{font-weight:bold}
 /* radiohead sticker — hero window */
 .hero-image img.radiohead-sticker{
   position:absolute;
-  left:845px;
-  bottom:-155px;
+  left:695px;
+  bottom:-55px;
   z-index:100003;
   display:block;
   width:148.5px;
