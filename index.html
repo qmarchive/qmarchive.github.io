@@ -857,6 +857,36 @@ a[href]:hover{font-weight:bold}
 .audio-name:hover{font-weight:bold}
 .audio-nav:disabled{opacity:.35;cursor:default}
 
+/* QUOCMANHSHADOW STICKER — BOTTOM OF PROFILE WINDOW */
+.quocmanhshadow-sticker{
+  position:absolute;
+  left:102px;
+  top:610px;
+  z-index:100004;
+  display:block;
+  width:205px;
+  max-width:205px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
+/* QUOCMANHBIRD STICKER — ABOVE PROFILE WINDOW */
+.quocmanhbird-sticker{
+  position:absolute;
+  left:-8px;
+  top:220px;
+  z-index:100006;
+  display:block;
+  width:87.7893781665375px;
+  max-width:87.7893781665375px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* BILLIE STICKER — PAGE BOTTOM LEFT */
 .billie-sticker{
   position:absolute;
@@ -5541,6 +5571,16 @@ init();
 </script>
 
 <img
+  class="quocmanhshadow-sticker"
+  src="/home/quocmanhshadow.png"
+  alt="Quocmanh shadow sticker"
+>
+<img
+  class="quocmanhbird-sticker"
+  src="/home/quocmanhbird.png"
+  alt="Quocmanh bird sticker"
+>
+<img
   class="billie-sticker"
   src="/home/billie.png"
   alt="Billie Eilish sticker"
@@ -5692,6 +5732,16 @@ init();
   src="/home/ruybang.png"
   alt="ruybang.png"
 >
+<script>
+  const quocmanhshadowSticker = document.querySelector('.quocmanhshadow-sticker');
+  const quocmanhshadowPage = document.querySelector('.page');
+  if (quocmanhshadowSticker && quocmanhshadowPage) quocmanhshadowPage.appendChild(quocmanhshadowSticker);
+</script>
+<script>
+  const quocmanhbirdSticker = document.querySelector('.quocmanhbird-sticker');
+  const quocmanhbirdPage = document.querySelector('.page');
+  if (quocmanhbirdSticker && quocmanhbirdPage) quocmanhbirdPage.appendChild(quocmanhbirdSticker);
+</script>
 <script>
   const eminemStickerClip = document.querySelector('.eminem-sticker-clip');
   const eminemPage = document.querySelector('.page');
