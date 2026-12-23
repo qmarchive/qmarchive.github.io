@@ -861,8 +861,8 @@ a[href]:hover{font-weight:bold}
 .quocmanhshadow-sticker{
   position:absolute;
   left:127px;
-  top:416px;
-  z-index:100000;
+  top:418px;
+  z-index:3;
   display:block;
   width:174.25px;
   max-width:174.25px;
@@ -1451,6 +1451,11 @@ a[href]:hover{font-weight:bold}
   border:0;
   pointer-events:auto;
   cursor:pointer;
+  transform-origin:bottom right;
+  transition:transform .2s ease;
+}
+.hero-image img.ross-cutout:hover{
+  transform:scale(1.12);
 }
 /* RACHEL HOVER SPEECH BUBBLE */
 .hero-image img.ross-cutout + .rachel-speech-bubble{
@@ -1572,8 +1577,8 @@ a[href]:hover{font-weight:bold}
 /* radiohead sticker — hero window */
 .hero-image img.radiohead-sticker{
   position:absolute;
-  left:695px;
-  bottom:-55px;
+  left:645px;
+  bottom:-60px;
   z-index:100003;
   display:block;
   width:148.5px;
