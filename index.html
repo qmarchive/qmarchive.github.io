@@ -1507,8 +1507,8 @@ a[href]:hover{font-weight:bold}
 }
 .hero-image img.ocsen-sticker{
   position:absolute;
-  left:70px;
-  bottom:61px;
+  left:65px;
+  bottom:64px;
   z-index:5;
   display:block;
   width:129.96px;
@@ -1518,6 +1518,7 @@ a[href]:hover{font-weight:bold}
   object-fit:contain;
   border:0;
   pointer-events:none;
+  animation:ocsenDrift 6s ease-in-out infinite;
 }
 .hero-image img.joey-cutout + .joey-speech-bubble{
   position:absolute;
@@ -1570,6 +1571,11 @@ a[href]:hover{font-weight:bold}
 .hero-image img.break-rules-sticker:active{
   cursor:grabbing;
 }
+@keyframes ocsenDrift{
+  0%,100%{transform:translateX(0);}
+  50%{transform:translateX(-200px);}
+}
+
 @keyframes breakRulesPulse{
   0%,100%{scale:1;}
   50%{scale:1.08;}
