@@ -876,7 +876,7 @@ a[href]:hover{font-weight:bold}
 .quocmanhbird-sticker{
   position:absolute;
   left:-1px;
-  top:215px;
+  top:205px;
   z-index:100006;
   display:block;
   width:99.465365462687px;
@@ -1507,12 +1507,12 @@ a[href]:hover{font-weight:bold}
 }
 .hero-image img.ocsen-sticker{
   position:absolute;
-  left:100px;
-  bottom:35px;
+  left:85px;
+  bottom:55px;
   z-index:5;
   display:block;
-  width:144px;
-  max-width:144px;
+  width:136.8px;
+  max-width:136.8px;
   max-height:none;
   height:auto;
   object-fit:contain;
@@ -1561,12 +1561,18 @@ a[href]:hover{font-weight:bold}
   border:0;
   pointer-events:auto;
   cursor:grab;
+  scale:1;
+  animation:breakRulesPulse 4s ease-in-out infinite;
   touch-action:none;
   user-select:none;
   -webkit-user-select:none;
 }
 .hero-image img.break-rules-sticker:active{
   cursor:grabbing;
+}
+@keyframes breakRulesPulse{
+  0%,100%{scale:1;}
+  50%{scale:1.08;}
 }
 /* RACHEL LIGHT STICKER — HOME PAGE */
 .hero-image img.rachel-light-sticker{
@@ -1591,7 +1597,7 @@ a[href]:hover{font-weight:bold}
 /* radiohead sticker — hero window */
 .hero-image img.radiohead-sticker{
   position:absolute;
-  left:529px;
+  left:524px;
   bottom:-59px;
   z-index:100003;
   display:block;
