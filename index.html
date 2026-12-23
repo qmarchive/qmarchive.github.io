@@ -1016,6 +1016,21 @@ a[href]:hover{font-weight:bold}
   transform:rotate(-25deg);
 }
 
+/* BACKGROUND XXX STICKER — BETWEEN XXXTENTACION AND JUJU */
+.backgroundxxx-sticker{
+  position:absolute;
+  left:515px;
+  bottom:67px;
+  z-index:100006;
+  display:block;
+  width:225px;
+  max-width:225px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* JUJU STICKER — RIGHT OF XXXTENTACION */
 .juju-sticker{
   position:absolute;
@@ -1229,6 +1244,36 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 
+/* SUN STICKER — ABOVE LANA DEL REY, BELOW GOCPHAI */
+.sun-sticker{
+  position:absolute;
+  left:1220px;
+  bottom:160px;
+  z-index:0;
+  display:block;
+  width:123.462px;
+  max-width:123.462px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
+/* BACKGROUND LANA STICKER — SAME POSITION AS SUN, BELOW RUYBANG */
+.backgroundlana-sticker{
+  position:absolute;
+  left:1220px;
+  bottom:160px;
+  z-index:-1;
+  display:block;
+  width:123.462px;
+  max-width:123.462px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  pointer-events:none;
+}
+
 /* RUYBANG STICKER — BELOW GOCPHAI */
 .ruybang-sticker{
   position:absolute;
@@ -1248,11 +1293,11 @@ a[href]:hover{font-weight:bold}
 .micro-sticker{
   position:absolute;
   left:1155px;
-  bottom:28px;
+  bottom:33px;
   z-index:99999;
   display:block;
-  width:99.4194px;
-  max-width:99.4194px;
+  width:94.44843px;
+  max-width:94.44843px;
   height:auto;
   object-fit:contain;
   border:0;
@@ -5480,6 +5525,11 @@ init();
   alt="juju.png"
 >
 <img
+  class="backgroundxxx-sticker"
+  src="/home/backgroundxxx.png"
+  alt="backgroundxxx.png"
+>
+<img
   class="vuongmien-sticker"
   src="/home/vuongmien.png"
   alt="vuongmien.png"
@@ -5560,6 +5610,16 @@ init();
   alt="lanadelray.png"
 >
 <img
+  class="sun-sticker"
+  src="/home/sun.png"
+  alt="sun.png"
+>
+<img
+  class="backgroundlana-sticker"
+  src="/home/backgroundlana.png"
+  alt="backgroundlana.png"
+>
+<img
   class="ruybang-sticker"
   src="/home/ruybang.png"
   alt="ruybang.png"
@@ -5603,6 +5663,11 @@ init();
   const jujuSticker = document.querySelector('.juju-sticker');
   const jujuPage = document.querySelector('.page');
   if (jujuSticker && jujuPage) jujuPage.appendChild(jujuSticker);
+</script>
+<script>
+  const backgroundxxxSticker = document.querySelector('.backgroundxxx-sticker');
+  const backgroundxxxPage = document.querySelector('.page');
+  if (backgroundxxxSticker && backgroundxxxPage) backgroundxxxPage.appendChild(backgroundxxxSticker);
 </script>
 <script>
   const vuongmienSticker = document.querySelector('.vuongmien-sticker');
@@ -5688,6 +5753,16 @@ init();
   const lanadelraySticker = document.querySelector('.lanadelray-sticker');
   const lanadelrayPage = document.querySelector('.page');
   if (lanadelraySticker && lanadelrayPage) lanadelrayPage.appendChild(lanadelraySticker);
+</script>
+<script>
+  const sunSticker = document.querySelector('.sun-sticker');
+  const sunPage = document.querySelector('.page');
+  if (sunSticker && sunPage) sunPage.appendChild(sunSticker);
+</script>
+<script>
+  const backgroundlanaSticker = document.querySelector('.backgroundlana-sticker');
+  const backgroundlanaPage = document.querySelector('.page');
+  if (backgroundlanaSticker && backgroundlanaPage) backgroundlanaPage.appendChild(backgroundlanaSticker);
 </script>
 <script>
   const ruybangSticker = document.querySelector('.ruybang-sticker');
