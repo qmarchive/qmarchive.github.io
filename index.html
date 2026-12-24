@@ -1848,9 +1848,9 @@ a[href]:hover{font-weight:bold}
   
 /* V1.51 POSITION AND STICKER ANIMATIONS */
 .hero-image img.dinhan1-sticker{transform:translate(205px,-106px);z-index:100004;animation:dinhan1Sway 6s ease-in-out infinite}
-.hero-image img.dinhan2-sticker{transform:translate(-150px,-150px);z-index:100004}
-.hero-image img.dinhan3-sticker{transform:translate(-10px,-118px);z-index:100004}
-.system-window .bantayphat-sticker{left:calc(100% - 302px);top:243px}
+.hero-image img.dinhan2-sticker{transform:translate(-150px,-150px);z-index:100004;animation:dinhan2Sway 6s ease-in-out infinite}
+.hero-image img.dinhan3-sticker{transform:translate(-10px,-118px);z-index:100004;animation:dinhan3Sway 6s ease-in-out infinite}
+.system-window .bantayphat-sticker{left:calc(100% - 327px);top:263px}
 .system-window .bantaymat-sticker{top:-2px;z-index:0;transform:rotate(20deg);transform-origin:center center;animation:bantaymatDip 4.5s ease-in-out infinite}
 .hero-image .ocsen-hover-dialog{animation:ocsenDrift 10s ease-in-out infinite,breakRulesPulse 4s ease-in-out infinite}
 
@@ -1861,6 +1861,14 @@ a[href]:hover{font-weight:bold}
 @keyframes dinhan1Sway{
   0%,100%{transform:translate(205px,-106px)}
   50%{transform:translate(195px,-106px)}
+}
+@keyframes dinhan2Sway{
+  0%,100%{transform:translate(-150px,-150px)}
+  50%{transform:translate(-140px,-150px)}
+}
+@keyframes dinhan3Sway{
+  0%,100%{transform:translate(-10px,-118px)}
+  50%{transform:translate(0px,-118px)}
 }
 
 </style>
