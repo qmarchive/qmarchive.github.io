@@ -1980,8 +1980,8 @@ a[href]:hover{font-weight:bold}
   bottom:10px;
   z-index:0;
   display:block;
-  width:174.25px;
-  max-width:174.25px;
+  width:261.375px;
+  max-width:261.375px;
   height:auto;
   object-fit:contain;
   border:0;
@@ -1990,6 +1990,23 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 .location-window.window-dismissed > .ross-location-sticker{visibility:visible}
+.portrait-window{position:relative}
+.portrait-window > .chandler-portrait-sticker{
+  position:absolute;
+  left:50%;
+  bottom:10px;
+  z-index:0;
+  display:block;
+  width:261.375px;
+  max-width:261.375px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  transform:translateX(-50%);
+  visibility:hidden;
+  pointer-events:none;
+}
+.portrait-window.window-dismissed > .chandler-portrait-sticker{visibility:visible}
 
 </style>
 
@@ -2340,6 +2357,12 @@ a[href]:hover{font-weight:bold}
 
     <div class="portrait-caption">Candy Flip 2020</div>
   </div>
+
+  <img
+    class="chandler-portrait-sticker"
+    src="/home/chandler.gif"
+    alt="Chandler sticker"
+  >
 
 </section>
 
