@@ -2071,6 +2071,7 @@ a[href]:hover{font-weight:bold}
   color:var(--white);font:bold 9px monospace;cursor:pointer;
 }
 .minesweeper-reset:active{transform:translate(1px,1px)}
+.minesweeper-reset.flag-mode-active{background:var(--blue);color:var(--white);outline:2px solid var(--orange);outline-offset:1px}
 .minesweeper-help{font:8px/1.4 monospace;text-align:center}
 .system-window.window-dismissed > .bantayphat-sticker,
 .system-window.window-dismissed > .bantaymat-sticker{z-index:3}
@@ -2214,9 +2215,10 @@ a[href]:hover{font-weight:bold}
     <div class="minesweeper-status" id="minesweeperStatus" aria-live="polite">FIND ALL 10 MINES</div>
     <div class="minesweeper-board" id="minesweeperBoard" role="group" aria-label="Minesweeper board"></div>
     <div class="minesweeper-controls">
+      <button class="minesweeper-reset" id="minesweeperFlagMode" type="button" aria-pressed="false">FLAG MODE: OFF</button>
       <button class="minesweeper-reset" id="minesweeperReset" type="button">NEW GAME</button>
     </div>
-    <div class="minesweeper-help">TAP TO REVEAL · RIGHT-CLICK / LONG-PRESS TO FLAG</div>
+    <div class="minesweeper-help">TAP TO REVEAL · TURN FLAG MODE ON TO PLACE FLAGS</div>
   </div>
 
   <img class="bantayphat-sticker" src="/home/bantayphat.png" alt="Bantay Phat">
@@ -5213,7 +5215,8 @@ if(dinoCanvas){
   const statusElement=document.getElementById("minesweeperStatus");
   const minesLeftElement=document.getElementById("minesweeperMinesLeft");
   const resetButton=document.getElementById("minesweeperReset");
-  if(!boardElement || !statusElement || !minesLeftElement || !resetButton) return;
+  const flagModeButton=document.getElementById("minesweeperFlagMode");
+  if(!boardElement || !statusElement || !minesLeftElement || !resetButton || !flagModeButton) return;
 
   const size=9;
   const mineCount=10;
@@ -5221,6 +5224,7 @@ if(dinoCanvas){
   let gameOver=false;
   let flags=0;
   let firstReveal=true;
+  let flagMode=false;
   let pressTimer=null;
   let longPressTriggered=false;
 
@@ -5249,6 +5253,10 @@ if(dinoCanvas){
     boardElement.innerHTML="";
     cells=Array.from({length:size*size},(_,index)=>({index,mine:false,revealed:false,flagged:false,count:0,button:null}));
     gameOver=false;flags=0;firstReveal=true;
+    flagMode=false;
+    flagModeButton.textContent="FLAG MODE: OFF";
+    flagModeButton.setAttribute("aria-pressed","false");
+    flagModeButton.classList.remove("flag-mode-active");
     statusElement.textContent="FIND ALL 10 MINES";
     cells.forEach(cell=>{
       const button=document.createElement("button");
@@ -5257,6 +5265,7 @@ if(dinoCanvas){
       button.setAttribute("aria-label","Hidden cell");
       button.addEventListener("click",()=>{
         if(longPressTriggered){longPressTriggered=false;return;}
+        if(flagMode){toggleFlag(cell.index);return;}
         revealCell(cell.index);
       });
       button.addEventListener("contextmenu",event=>{
@@ -5344,6 +5353,13 @@ if(dinoCanvas){
     statusElement.textContent=won?"YOU WIN // NICE WORK!":"GAME OVER // TRY AGAIN";
   }
 
+  flagModeButton.addEventListener("click",()=>{
+    flagMode=!flagMode;
+    flagModeButton.textContent=flagMode?"FLAG MODE: ON":"FLAG MODE: OFF";
+    flagModeButton.setAttribute("aria-pressed",String(flagMode));
+    flagModeButton.classList.toggle("flag-mode-active",flagMode);
+    statusElement.textContent=flagMode?"FLAG MODE // TAP A CELL TO FLAG":"FIND ALL 10 MINES";
+  });
   resetButton.addEventListener("click",buildBoard);
   buildBoard();
 })();
