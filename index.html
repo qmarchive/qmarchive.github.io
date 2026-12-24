@@ -1969,6 +1969,28 @@ a[href]:hover{font-weight:bold}
 .hero-image img.joey-cutout + .joey-speech-bubble{left:63px}
 .hero-image img.iknow-sticker{left:-28px;transform:rotate(-25deg)}
 
+/* V1.62 — STICKER POSITION AND LOCATION ROSS REVEAL */
+.hero-image img.iknow-sticker{bottom:203px}
+.hero-image img.joey-cutout + .joey-speech-bubble{left:68px}
+.hero-image img.rachelquote-sticker{right:-5px}
+.location-window{position:relative}
+.location-window > .ross-location-sticker{
+  position:absolute;
+  left:50%;
+  bottom:10px;
+  z-index:0;
+  display:block;
+  width:174.25px;
+  max-width:174.25px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  transform:translateX(-50%);
+  visibility:hidden;
+  pointer-events:none;
+}
+.location-window.window-dismissed > .ross-location-sticker{visibility:visible}
+
 </style>
 
 </head>
@@ -2288,6 +2310,12 @@ a[href]:hover{font-weight:bold}
       Chào Mạnh, chúng ta lại gặp nhau rồi.
     </div>
   </div>
+
+  <img
+    class="ross-location-sticker"
+    src="/home/ross.gif"
+    alt="Ross sticker"
+  >
 
 </section>
 
