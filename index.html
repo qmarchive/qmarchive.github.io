@@ -2035,6 +2035,26 @@ a[href]:hover{font-weight:bold}
 }
 .status-window.window-dismissed > .rachelstatus-sticker{visibility:visible}
 
+
+/* V1.67 — KEMENHAUMASONGDI PROFILE STICKER REVEAL */
+.profile-window{position:relative}
+.profile-window > .kemenhaumasongdi-sticker{
+  position:absolute;
+  left:50%;
+  bottom:10px;
+  z-index:0;
+  display:block;
+  width:174.25px;
+  max-width:174.25px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  transform:translateX(-50%);
+  visibility:hidden;
+  pointer-events:none;
+}
+.profile-window.window-dismissed > .kemenhaumasongdi-sticker{visibility:visible}
+
 </style>
 
 </head>
@@ -2125,6 +2145,12 @@ a[href]:hover{font-weight:bold}
     <a href="/notes/">NOTES</a>
     <a href="/music/">MUSIC</a>
   </nav>
+
+  <img
+    class="kemenhaumasongdi-sticker"
+    src="/home/kemenhaumasongdi.png"
+    alt="Kemenhaumasongdi sticker"
+  >
 </section>
 
 <section class="window system-window">
