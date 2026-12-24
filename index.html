@@ -1439,8 +1439,33 @@ a[href]:hover{font-weight:bold}
   height:auto;
   object-fit:contain;
   border:0;
-  pointer-events:none;
+  pointer-events:auto;
+  cursor:pointer;
   animation:ocsenDrift 10s ease-in-out infinite;
+}
+.hero-image img.ocsen-sticker:hover + .ocsen-hover-dialog{
+  opacity:1;
+  visibility:visible;
+}
+.hero-image .ocsen-hover-dialog{
+  position:absolute;
+  left:65px;
+  bottom:190px;
+  z-index:11;
+  display:block;
+  padding:9px 13px;
+  border:2px solid var(--blue);
+  background:var(--paper);
+  color:var(--blue);
+  font-family:Arial,sans-serif;
+  font-size:14px;
+  font-weight:bold;
+  white-space:nowrap;
+  box-shadow:3px 3px 0 var(--blue);
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .15s ease;
+  pointer-events:none;
 }
 .hero-image img.joey-cutout + .joey-speech-bubble{
   position:absolute;
@@ -1822,10 +1847,10 @@ a[href]:hover{font-weight:bold}
 
   
 /* V1.40 POSITION ADJUSTMENTS */
-.hero-image img.dinhan1-sticker{transform:translate(205px,-107px);z-index:100004}
-.hero-image img.dinhan2-sticker{transform:translate(-150px,-160px);z-index:100004}
+.hero-image img.dinhan1-sticker{transform:translate(205px,-106px);z-index:100004}
+.hero-image img.dinhan2-sticker{transform:translate(-150px,-150px);z-index:100004}
 .hero-image img.dinhan3-sticker{transform:translate(-10px,-118px);z-index:100004}
-.system-window .bantayphat-sticker{left:calc(100% - 212px);top:183px}
+.system-window .bantayphat-sticker{left:calc(100% - 252px);top:213px}
 .system-window .bantaymat-sticker{top:-2px;z-index:0;transform:rotate(20deg);transform-origin:center center}
 
 </style>
@@ -2045,6 +2070,7 @@ a[href]:hover{font-weight:bold}
       src="/home/ocsen.png"
       alt="Ocsen"
     >
+    <span class="ocsen-hover-dialog">WTF ???</span>
     <img class="dinhan1-sticker" src="/home/dinhan1.png" alt="Dinh An 1">
     <img class="dinhan2-sticker" src="/home/dinhan2.png" alt="Dinh An 2">
     <img class="dinhan3-sticker" src="/home/dinhan3.png" alt="Dinh An 3">
