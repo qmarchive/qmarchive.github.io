@@ -444,7 +444,7 @@ a[href]:hover{font-weight:bold}
 .cassette img[src$=".gif"]{image-rendering:auto}
 .cassette-caption{margin-top:8px;text-align:center;font-family:monospace;font-size:10px;line-height:1.5;font-weight:bold}
 
-.hero-window{overflow:visible;position:relative;z-index:100005}
+.hero-window{overflow:visible;position:relative;z-index:auto}
 .hero-image{position:relative;padding:10px;overflow:visible}
 .hero-image img{display:block;width:100%;height:auto;max-height:570px;object-fit:cover;border:3px solid var(--blue)}
 /* NEW HERO STICKERS */
@@ -556,8 +556,7 @@ a[href]:hover{font-weight:bold}
 .cassette img{position:relative;z-index:2}
 
 /* SYSTEM STICKERS */
-.system-window .bantayphat-sticker,
-.system-window .bantay-sticker{
+.system-window .bantayphat-sticker{
   position:absolute;
   left:calc(100% + 8px);
   top:118px;
@@ -571,7 +570,6 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 .system-window .bantayphat-sticker{z-index:0}
-.system-window .bantay-sticker{z-index:0}
 .system-window .bantaymat-sticker{
   position:absolute;
   left:50%;
@@ -1873,15 +1871,9 @@ a[href]:hover{font-weight:bold}
 .hero-image img.dinhan1-sticker{transform:translate(205px,-110px);z-index:100004}
 .hero-image img.dinhan2-sticker{transform:translate(-150px,-180px);z-index:100004}
 .hero-image img.dinhan3-sticker{transform:translate(-10px,-118px);z-index:100004}
-.status-window .bachtuocgirl-sticker{left:-65px;top:130px;z-index:100001;opacity:.7;transform:scale(1.32);transform-origin:center center}
-.system-window .bantayphat-sticker{left:calc(100% - 47px);top:163px}
-.system-window .bantaymat-sticker{top:13px;z-index:1;transform:rotate(20deg);transform-origin:center center}
-.system-window .bantay-sticker{
-  position:fixed !important;
-  left:-20px !important;
-  top:50vh !important;
-  transform:rotate(20deg);
-}
+.status-window .bachtuocgirl-sticker{left:-60px;top:135px;z-index:100001;opacity:1;transform:scale(1.32);transform-origin:center center}
+.system-window .bantayphat-sticker{left:calc(100% - 62px);top:183px}
+.system-window .bantaymat-sticker{top:-2px;z-index:1;transform:rotate(20deg);transform-origin:center center}
 
 </style>
 
@@ -2003,7 +1995,6 @@ a[href]:hover{font-weight:bold}
 
 
   <img class="bantayphat-sticker" src="/home/bantayphat.png" alt="Bantay Phat">
-  <img class="bantay-sticker" src="/home/bantay.png" alt="Bantay">
   <img class="bantaymat-sticker" src="/home/bantaymat.png" alt="Bantay Mat">
 </section>
 
