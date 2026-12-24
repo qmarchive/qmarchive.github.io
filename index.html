@@ -247,6 +247,8 @@ a[href]:hover{font-weight:bold}
   position:relative;
   z-index:100003;
 }
+
+.browser.help-popup-open{z-index:100005}
 .browser-top{
   min-height:39px;display:flex;align-items:center;justify-content:space-between;
   padding:5px 8px;background:var(--orange);border-bottom:var(--border);
@@ -4111,6 +4113,11 @@ function showBrowserMenu(key){
   const browser =
     document.querySelector(".browser");
 
+  browser.classList.toggle(
+    "help-popup-open",
+    key === "help"
+  );
+
   const browserRect =
     browser.getBoundingClientRect();
 
@@ -4140,6 +4147,15 @@ function closeBrowserMenu(){
   if(browserMenuPopup){
     browserMenuPopup.classList.remove(
       "open"
+    );
+  }
+
+  const browser =
+    document.querySelector(".browser");
+
+  if(browser){
+    browser.classList.remove(
+      "help-popup-open"
     );
   }
 
