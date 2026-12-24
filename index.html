@@ -2032,6 +2032,54 @@ a[href]:hover{font-weight:bold}
 
 /* V1.77 — DINHAN 2 LOWERED BY 5PX */
 
+
+
+/* MINESWEEPER — SYSTEM INFO MINIMIZED GAME */
+.system-window{position:relative}
+.system-minesweeper{
+  position:absolute;inset:0;z-index:2;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:9px;padding:42px 12px 14px;
+  background:var(--paper);color:var(--blue);
+  visibility:hidden;pointer-events:none;
+}
+.system-window.window-dismissed .system-minesweeper{
+  visibility:visible;pointer-events:auto;
+}
+.system-minesweeper-heading{
+  width:min(100%,250px);display:flex;justify-content:space-between;align-items:center;
+  gap:8px;font: bold 10px/1.4 monospace;
+}
+.minesweeper-status{font: bold 9px/1.4 monospace;text-align:center;min-height:13px}
+.minesweeper-board{
+  display:grid;grid-template-columns:repeat(9, minmax(0,1fr));
+  width:min(100%,234px);aspect-ratio:1/1;gap:2px;padding:3px;
+  border:2px solid var(--blue);background:#a9a9a9;touch-action:manipulation;
+}
+.minesweeper-cell{
+  min-width:0;min-height:0;padding:0;border:2px outset #eee;
+  background:#c6c6c6;color:var(--blue);font:bold 11px/1 monospace;
+  cursor:pointer;user-select:none;
+}
+.minesweeper-cell.revealed{border:1px solid #999;background:#e8dfc9;cursor:default}
+.minesweeper-cell.flagged{color:#b3312d}
+.minesweeper-cell.mine-hit{background:#d86b53}
+.minesweeper-cell:disabled{opacity:1}
+.minesweeper-controls{display:flex;align-items:center;justify-content:center;gap:7px}
+.minesweeper-reset{
+  padding:5px 9px;border:2px solid var(--blue);background:var(--orange);
+  color:var(--white);font:bold 9px monospace;cursor:pointer;
+}
+.minesweeper-reset:active{transform:translate(1px,1px)}
+.minesweeper-help{font:8px/1.4 monospace;text-align:center}
+.system-window.window-dismissed > .bantayphat-sticker,
+.system-window.window-dismissed > .bantaymat-sticker{z-index:3}
+@media(max-width:600px){
+  .system-minesweeper{padding:42px 9px 10px;gap:7px}
+  .minesweeper-board{width:min(100%,216px)}
+  .minesweeper-cell{font-size:10px}
+}
+
 </style>
 
 </head>
@@ -2156,6 +2204,20 @@ a[href]:hover{font-weight:bold}
     </div>
   </div>
 
+
+
+  <div class="system-minesweeper" id="systemMinesweeper" aria-label="Minesweeper game">
+    <div class="system-minesweeper-heading">
+      <span>MINESWEEPER // 9×9</span>
+      <span id="minesweeperMinesLeft">MINES: 10</span>
+    </div>
+    <div class="minesweeper-status" id="minesweeperStatus" aria-live="polite">FIND ALL 10 MINES</div>
+    <div class="minesweeper-board" id="minesweeperBoard" role="group" aria-label="Minesweeper board"></div>
+    <div class="minesweeper-controls">
+      <button class="minesweeper-reset" id="minesweeperReset" type="button">NEW GAME</button>
+    </div>
+    <div class="minesweeper-help">TAP TO REVEAL · RIGHT-CLICK / LONG-PRESS TO FLAG</div>
+  </div>
 
   <img class="bantayphat-sticker" src="/home/bantayphat.png" alt="Bantay Phat">
   <img class="bantaymat-sticker" src="/home/bantaymat.png" alt="Bantay Mat">
@@ -5141,6 +5203,150 @@ if(dinoCanvas){
     });
   }
 }
+
+
+/* =========================================================
+   MINESWEEPER — SYSTEM INFO WINDOW MINIMIZED GAME
+========================================================= */
+(()=>{
+  const boardElement=document.getElementById("minesweeperBoard");
+  const statusElement=document.getElementById("minesweeperStatus");
+  const minesLeftElement=document.getElementById("minesweeperMinesLeft");
+  const resetButton=document.getElementById("minesweeperReset");
+  if(!boardElement || !statusElement || !minesLeftElement || !resetButton) return;
+
+  const size=9;
+  const mineCount=10;
+  let cells=[];
+  let gameOver=false;
+  let flags=0;
+  let firstReveal=true;
+  let pressTimer=null;
+  let longPressTriggered=false;
+
+  function neighbors(index){
+    const row=Math.floor(index/size);
+    const col=index%size;
+    const result=[];
+    for(let y=-1;y<=1;y++){
+      for(let x=-1;x<=1;x++){
+        if(!x && !y) continue;
+        const nextRow=row+y;
+        const nextCol=col+x;
+        if(nextRow>=0 && nextRow<size && nextCol>=0 && nextCol<size){
+          result.push(nextRow*size+nextCol);
+        }
+      }
+    }
+    return result;
+  }
+
+  function updateCounter(){
+    minesLeftElement.textContent="MINES: "+String(mineCount-flags).padStart(2,"0");
+  }
+
+  function buildBoard(){
+    boardElement.innerHTML="";
+    cells=Array.from({length:size*size},(_,index)=>({index,mine:false,revealed:false,flagged:false,count:0,button:null}));
+    gameOver=false;flags=0;firstReveal=true;
+    statusElement.textContent="FIND ALL 10 MINES";
+    cells.forEach(cell=>{
+      const button=document.createElement("button");
+      button.type="button";
+      button.className="minesweeper-cell";
+      button.setAttribute("aria-label","Hidden cell");
+      button.addEventListener("click",()=>{
+        if(longPressTriggered){longPressTriggered=false;return;}
+        revealCell(cell.index);
+      });
+      button.addEventListener("contextmenu",event=>{
+        event.preventDefault();toggleFlag(cell.index);
+      });
+      button.addEventListener("pointerdown",event=>{
+        if(event.pointerType!=="touch") return;
+        longPressTriggered=false;
+        pressTimer=window.setTimeout(()=>{
+          longPressTriggered=true;
+          toggleFlag(cell.index);
+        },480);
+      });
+      ["pointerup","pointerleave","pointercancel"].forEach(type=>button.addEventListener(type,()=>{
+        if(pressTimer){window.clearTimeout(pressTimer);pressTimer=null;}
+      }));
+      cell.button=button;
+      boardElement.appendChild(button);
+    });
+    updateCounter();
+  }
+
+  function placeMines(safeIndex){
+    const protectedCells=new Set([safeIndex,...neighbors(safeIndex)]);
+    const available=cells.map(cell=>cell.index).filter(index=>!protectedCells.has(index));
+    for(let i=available.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [available[i],available[j]]=[available[j],available[i]];
+    }
+    available.slice(0,mineCount).forEach(index=>cells[index].mine=true);
+    cells.forEach(cell=>{
+      cell.count=neighbors(cell.index).filter(index=>cells[index].mine).length;
+    });
+  }
+
+  function revealCell(index){
+    if(gameOver) return;
+    const cell=cells[index];
+    if(cell.revealed || cell.flagged) return;
+    if(firstReveal){placeMines(index);firstReveal=false;}
+    cell.revealed=true;
+    cell.button.classList.add("revealed");
+    cell.button.disabled=true;
+    if(cell.mine){
+      cell.button.textContent="✹";
+      cell.button.classList.add("mine-hit");
+      finishGame(false);
+      return;
+    }
+    if(cell.count){
+      cell.button.textContent=cell.count;
+      cell.button.style.color=["","#2458a6","#168a43","#c13b32","#65439a","#9a4c20","#168b91","#222","#777"][cell.count];
+      cell.button.setAttribute("aria-label",cell.count+" neighboring mines");
+    }else{
+      cell.button.setAttribute("aria-label","Empty revealed cell");
+      neighbors(index).forEach(next=>revealCell(next));
+    }
+    if(cells.filter(item=>!item.mine && item.revealed).length===size*size-mineCount){
+      finishGame(true);
+    }
+  }
+
+  function toggleFlag(index){
+    if(gameOver) return;
+    const cell=cells[index];
+    if(cell.revealed) return;
+    cell.flagged=!cell.flagged;
+    flags+=cell.flagged?1:-1;
+    cell.button.textContent=cell.flagged?"⚑":"";
+    cell.button.classList.toggle("flagged",cell.flagged);
+    cell.button.setAttribute("aria-label",cell.flagged?"Flagged cell":"Hidden cell");
+    updateCounter();
+  }
+
+  function finishGame(won){
+    gameOver=true;
+    cells.forEach(cell=>{
+      if(cell.mine){
+        cell.button.textContent=cell.flagged?"⚑":"✹";
+        cell.button.classList.add("revealed");
+        cell.button.disabled=true;
+      }
+      cell.button.disabled=true;
+    });
+    statusElement.textContent=won?"YOU WIN // NICE WORK!":"GAME OVER // TRY AGAIN";
+  }
+
+  resetButton.addEventListener("click",buildBoard);
+  buildBoard();
+})();
 
 /* =========================================================
    WINDOW CONTROLS
