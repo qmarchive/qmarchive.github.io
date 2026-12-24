@@ -588,19 +588,6 @@ a[href]:hover{font-weight:bold}
 
 /* STATUS STICKER */
 .status-window{position:relative;overflow:visible}
-.status-window .bachtuocgirl-sticker{
-  position:absolute;
-  left:-150px;
-  top:70px;
-  z-index:100003;
-  display:block;
-  width:144px;
-  max-width:144px;
-  height:auto;
-  object-fit:contain;
-  border:0;
-  pointer-events:none;
-}
 
 
 .archive-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -1515,41 +1502,6 @@ a[href]:hover{font-weight:bold}
   0%,100%{scale:1;}
   50%{scale:1.08;}
 }
-/* RACHEL LIGHT STICKER — HOME PAGE */
-.hero-image img.rachel-light-sticker{
-  position:absolute;
-  right:15px;
-  top:225px;
-  z-index:9;
-  display:block;
-  width:70px;
-  max-width:70px;
-  max-height:none;
-  height:auto;
-  object-fit:contain;
-  border:0;
-  pointer-events:none;
-  transform-origin:center;
-  transition:transform .2s ease;
-}
-.hero-image img.ross-cutout:hover ~ img.rachel-light-sticker{
-  transform:scale(1.15);
-}
-/* radiohead sticker — hero window */
-.hero-image img.radiohead-sticker{
-  position:absolute;
-  left:519px;
-  bottom:-59px;
-  z-index:100003;
-  display:block;
-  width:148.5px;
-  max-width:148.5px;
-  max-height:none;
-  height:auto;
-  object-fit:contain;
-  border:0;
-  pointer-events:none;
-}
 .music-icon{
   width:35px;height:35px;display:flex;align-items:center;justify-content:center;
   background:var(--orange);border:3px solid var(--blue);font-weight:bold;
@@ -1870,11 +1822,10 @@ a[href]:hover{font-weight:bold}
 
   
 /* V1.40 POSITION ADJUSTMENTS */
-.hero-image img.dinhan1-sticker{transform:translate(205px,-110px);z-index:100004}
-.hero-image img.dinhan2-sticker{transform:translate(-150px,-180px);z-index:100004}
+.hero-image img.dinhan1-sticker{transform:translate(205px,-107px);z-index:100004}
+.hero-image img.dinhan2-sticker{transform:translate(-150px,-160px);z-index:100004}
 .hero-image img.dinhan3-sticker{transform:translate(-10px,-118px);z-index:100004}
-.status-window .bachtuocgirl-sticker{left:-60px;top:135px;z-index:100001;opacity:1;transform:scale(1.32);transform-origin:center center}
-.system-window .bantayphat-sticker{left:calc(100% - 62px);top:183px}
+.system-window .bantayphat-sticker{left:calc(100% - 212px);top:183px}
 .system-window .bantaymat-sticker{top:-2px;z-index:0;transform:rotate(20deg);transform-origin:center center}
 
 </style>
@@ -2102,16 +2053,6 @@ a[href]:hover{font-weight:bold}
       src="/home/break-the-rules.png"
       alt="Break the Rules"
     >
-    <img
-      class="radiohead-sticker"
-      src="/home/radiohead.png"
-      alt="radiohead"
-    >
-    <img
-      class="rachel-light-sticker"
-      src="/home/rachel-light.png"
-      alt="Rachel light"
-    >
   </div>
 
   <div class="dino-game" id="dinoGame" aria-label="Spider Shin mini game">
@@ -2280,7 +2221,6 @@ a[href]:hover{font-weight:bold}
 
   </div>
 
-  <img class="bachtuocgirl-sticker" src="/home/bachtuocgirl.png" alt="Bachtuoc Girl">
 </section>
 
 </aside>
