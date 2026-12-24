@@ -2036,12 +2036,12 @@ a[href]:hover{font-weight:bold}
 .status-window.window-dismissed > .rachelstatus-sticker{visibility:visible}
 
 
-/* V1.68 — KEMENHAUMASONGDI PROFILE STICKER POSITION/SIZE */
+/* V1.69 — KEMENHAUMASONGDI PROFILE STICKER POSITION/SIZE */
 .profile-window{position:relative}
 .profile-window > .kemenhaumasongdi-sticker{
   position:absolute;
   left:50%;
-  bottom:80px;
+  bottom:160px;
   z-index:0;
   display:block;
   width:191.675px;
@@ -2049,7 +2049,7 @@ a[href]:hover{font-weight:bold}
   height:auto;
   object-fit:contain;
   border:0;
-  transform:translateX(-50%);
+  transform:translateX(calc(-50% + 20px));
   visibility:hidden;
   pointer-events:none;
 }
