@@ -4974,8 +4974,7 @@ function getWindowTitle(windowElement){
 }
 
 function ensureInlineRestoreButton(windowElement){
-  let button =
-    windowElement.querySelector(".window-inline-restore");
+  let button = windowElement._restoreButton || null;
 
   if(!button){
     button = document.createElement("button");
@@ -4985,7 +4984,8 @@ function ensureInlineRestoreButton(windowElement){
     button.addEventListener("click",()=>{
       restoreArchiveWindow(windowElement);
     });
-    windowElement.appendChild(button);
+    document.body.appendChild(button);
+    windowElement._restoreButton = button;
   }
 
   button.textContent = "↗ RESTORE " + getWindowTitle(windowElement);
@@ -5004,8 +5004,7 @@ function restoreArchiveWindow(windowElement){
     setMineGameActive(false);
   }
 
-  const restoreButton =
-    windowElement.querySelector(".window-inline-restore");
+  const restoreButton = windowElement._restoreButton || null;
 
   windowElement.classList.remove(
     "window-hiding",
@@ -5017,6 +5016,7 @@ function restoreArchiveWindow(windowElement){
 
   if(restoreButton){
     restoreButton.hidden = true;
+    restoreButton.removeAttribute("data-restore-active");
   }
 
   void windowElement.offsetWidth;
@@ -5044,6 +5044,7 @@ function dismissArchiveWindow(windowElement,action="minimize"){
     ensureInlineRestoreButton(windowElement);
 
   restoreButton.hidden = true;
+  restoreButton.setAttribute("data-restore-active","true");
   windowElement.classList.add("window-hiding");
   windowElement.classList.add(
     action === "close"
@@ -5058,6 +5059,11 @@ function dismissArchiveWindow(windowElement,action="minimize"){
       "window-closing"
     );
     windowElement.classList.add("window-dismissed");
+    const dismissedRect = windowElement.getBoundingClientRect();
+    restoreButton.style.left =
+      (dismissedRect.left + window.scrollX) + "px";
+    restoreButton.style.top =
+      (dismissedRect.top + window.scrollY) + "px";
     restoreButton.hidden = false;
 
     if(windowElement===heroWindow){
