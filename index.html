@@ -1915,6 +1915,60 @@ a[href]:hover{font-weight:bold}
 .hero-image img.joey-cutout + .joey-speech-bubble{left:38px}
 .hero-image img.iknow-sticker{left:-18px;bottom:198px}
 
+/* V1.61 — MP3 MUSIC LINK AND STICKER ADJUSTMENTS */
+.mp3-sticker-link{
+  position:absolute;
+  left:670px;
+  bottom:42px;
+  z-index:100010;
+  display:block;
+  width:123.462px;
+  max-width:123.462px;
+  line-height:0;
+  cursor:pointer;
+}
+.mp3-sticker-link .mp3-sticker{
+  position:relative;
+  left:auto;
+  bottom:auto;
+  display:block;
+  width:100%;
+  max-width:100%;
+  height:auto;
+  pointer-events:auto;
+  cursor:pointer;
+}
+.mp3-hover-dialog{
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 10px);
+  z-index:1;
+  padding:8px 11px;
+  border:2px solid var(--blue);
+  background:var(--paper);
+  color:var(--blue);
+  font-family:Arial,sans-serif;
+  font-size:13px;
+  font-weight:bold;
+  white-space:nowrap;
+  line-height:1.2;
+  box-shadow:3px 3px 0 var(--blue);
+  opacity:0;
+  visibility:hidden;
+  transform:translateX(-50%) translateY(4px);
+  transition:opacity .18s ease,transform .18s ease,visibility .18s ease;
+  pointer-events:none;
+}
+.mp3-sticker-link:hover .mp3-hover-dialog,
+.mp3-sticker-link:focus-visible .mp3-hover-dialog{
+  opacity:1;
+  visibility:visible;
+  transform:translateX(-50%) translateY(0);
+}
+.hero-image img.rachelquote-sticker{right:0;transform:rotate(25deg)}
+.hero-image img.joey-cutout + .joey-speech-bubble{left:63px}
+.hero-image img.iknow-sticker{left:-28px;transform:rotate(-25deg)}
+
 </style>
 
 </head>
@@ -5510,11 +5564,14 @@ init();
   src="/home/coca.png"
   alt="coca.png"
 >
-<img
-  class="mp3-sticker"
-  src="/home/mp3.png"
-  alt="mp3.png"
->
+<a class="mp3-sticker-link" href="/music/" aria-label="Open Music page">
+  <img
+    class="mp3-sticker"
+    src="/home/mp3.png"
+    alt="mp3.png"
+  >
+  <span class="mp3-hover-dialog">Click Me !!</span>
+</a>
 <img
   class="gocphai-sticker"
   src="/home/gocphai.png"
@@ -5656,9 +5713,9 @@ init();
   if (cocaSticker && cocaPage) cocaPage.appendChild(cocaSticker);
 </script>
 <script>
-  const mp3Sticker = document.querySelector('.mp3-sticker');
+  const mp3StickerLink = document.querySelector('.mp3-sticker-link');
   const mp3Page = document.querySelector('.page');
-  if (mp3Sticker && mp3Page) mp3Page.appendChild(mp3Sticker);
+  if (mp3StickerLink && mp3Page) mp3Page.appendChild(mp3StickerLink);
 </script>
 <script>
   const gocphaiSticker = document.querySelector('.gocphai-sticker');
