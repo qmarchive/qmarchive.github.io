@@ -5000,10 +5000,6 @@ function restoreArchiveWindow(windowElement){
   if(windowElement===heroWindow){
     setDinoGameActive(false);
   }
-  if(windowElement===systemWindow){
-    setMineGameActive(false);
-  }
-
   const restoreButton = windowElement._restoreButton || null;
 
   windowElement.classList.remove(
@@ -5068,9 +5064,6 @@ function dismissArchiveWindow(windowElement,action="minimize"){
 
     if(windowElement===heroWindow){
       setDinoGameActive(true);
-    }
-    if(windowElement===systemWindow){
-      setMineGameActive(true);
     }
   },250);
 }
