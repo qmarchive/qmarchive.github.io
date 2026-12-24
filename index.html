@@ -2039,7 +2039,8 @@ a[href]:hover{font-weight:bold}
 .system-minesweeper{
   position:absolute;inset:0;z-index:2;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:9px;padding:42px 12px 14px;
+  gap:5px;padding:42px 8px 8px;
+  overflow:hidden;
   background:var(--paper);color:var(--blue);
   visibility:hidden;pointer-events:none;
 }
@@ -2047,38 +2048,42 @@ a[href]:hover{font-weight:bold}
   visibility:visible;pointer-events:auto;
 }
 .system-minesweeper-heading{
-  width:min(100%,250px);display:flex;justify-content:space-between;align-items:center;
-  gap:8px;font: bold 10px/1.4 monospace;
+  width:min(100%,216px);display:flex;justify-content:space-between;align-items:center;
+  gap:6px;font:bold 9px/1.3 monospace;flex:0 0 auto;
 }
-.minesweeper-status{font: bold 9px/1.4 monospace;text-align:center;min-height:13px}
+.minesweeper-status{font:bold 8px/1.3 monospace;text-align:center;min-height:11px;flex:0 0 auto}
 .minesweeper-board{
-  display:grid;grid-template-columns:repeat(9, minmax(0,1fr));
-  width:min(100%,234px);aspect-ratio:1/1;gap:2px;padding:3px;
+  display:grid;grid-template-columns:repeat(9,minmax(0,1fr));
+  grid-template-rows:repeat(9,minmax(0,1fr));
+  width:min(100%,204px);height:auto;aspect-ratio:1/1;flex:0 0 auto;
+  gap:2px;padding:3px;min-width:0;min-height:0;
   border:2px solid var(--blue);background:#a9a9a9;touch-action:manipulation;
 }
 .minesweeper-cell{
-  min-width:0;min-height:0;padding:0;border:2px outset #eee;
-  background:#c6c6c6;color:var(--blue);font:bold 11px/1 monospace;
+  display:flex;align-items:center;justify-content:center;
+  width:100%;height:100%;min-width:0;min-height:0;padding:0;margin:0;
+  border:2px outset #eee;border-radius:0;
+  background:#c6c6c6;color:var(--blue);font:bold 10px/1 monospace;
   cursor:pointer;user-select:none;
 }
 .minesweeper-cell.revealed{border:1px solid #999;background:#e8dfc9;cursor:default}
 .minesweeper-cell.flagged{color:#b3312d}
 .minesweeper-cell.mine-hit{background:#d86b53}
 .minesweeper-cell:disabled{opacity:1}
-.minesweeper-controls{display:flex;align-items:center;justify-content:center;gap:7px}
+.minesweeper-controls{display:flex;align-items:center;justify-content:center;gap:5px;flex:0 0 auto}
 .minesweeper-reset{
-  padding:5px 9px;border:2px solid var(--blue);background:var(--orange);
-  color:var(--white);font:bold 9px monospace;cursor:pointer;
+  padding:4px 7px;border:2px solid var(--blue);border-radius:0;background:var(--orange);
+  color:var(--white);font:bold 8px monospace;line-height:1.2;white-space:nowrap;cursor:pointer;
 }
 .minesweeper-reset:active{transform:translate(1px,1px)}
 .minesweeper-reset.flag-mode-active{background:var(--blue);color:var(--white);outline:2px solid var(--orange);outline-offset:1px}
-.minesweeper-help{font:8px/1.4 monospace;text-align:center}
+.minesweeper-help{font:7px/1.25 monospace;text-align:center;flex:0 0 auto}
 .system-window.window-dismissed > .bantayphat-sticker,
 .system-window.window-dismissed > .bantaymat-sticker{z-index:3}
 @media(max-width:600px){
-  .system-minesweeper{padding:42px 9px 10px;gap:7px}
-  .minesweeper-board{width:min(100%,216px)}
-  .minesweeper-cell{font-size:10px}
+  .system-minesweeper{padding:42px 7px 7px;gap:4px}
+  .minesweeper-board{width:min(100%,198px)}
+  .minesweeper-cell{font-size:9px}
 }
 
 </style>
@@ -5332,6 +5337,10 @@ if(dinoCanvas){
     if(gameOver) return;
     const cell=cells[index];
     if(cell.revealed) return;
+    if(!cell.flagged && flags>=mineCount){
+      statusElement.textContent="FLAG LIMIT // 10 MAX";
+      return;
+    }
     cell.flagged=!cell.flagged;
     flags+=cell.flagged?1:-1;
     cell.button.textContent=cell.flagged?"⚑":"";
