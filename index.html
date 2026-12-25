@@ -799,7 +799,7 @@ a[href]:hover{font-weight:bold}
 /* QUOCMANHBIRD STICKER — ABOVE PROFILE WINDOW */
 .quocmanhbird-sticker{
   position:absolute;
-  left:-1px;
+  left:-4px;
   top:195px;
   z-index:100006;
   display:block;
@@ -2126,16 +2126,37 @@ a[href]:hover{font-weight:bold}
 
 
 <style>
-/* V1.87 — BREAK THE RULES, THC AND UNAGI ADJUSTMENTS */
+/* V1.88 — QUOCMANHBIRD, THC, UNAGI AND HERO SPIDER STICKERS */
 .hero-image img.break-rules-sticker{top:-27px}
 .profile-window > .thc-sticker{
-  transform:translateX(calc(-50% - 25px)) rotate(-10deg);
+  transform:translateX(calc(-50% - 45px)) rotate(-20deg);
 }
 .profile-window > .unagi-sticker{
-  width:141.9813px;
-  max-width:141.9813px;
-  transform:translateX(calc(-50% + 15px));
+  width:156.17943px;
+  max-width:156.17943px;
+  bottom:320px;
+  transform:translateX(calc(-50% + 25px));
 }
+.hero-window > .spider-sticker{
+  position:absolute;
+  bottom:-135px;
+  z-index:3;
+  display:block;
+  width:174.25px;
+  max-width:174.25px;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.hero-window > .spider1-sticker{left:2%}
+.hero-window > .spider2-sticker{left:19%}
+.hero-window > .spider3-sticker{left:36%}
+.hero-window > .spider4-sticker{left:53%}
+.hero-window > .spider5-sticker{left:70%}
+.hero-window > .spider6-sticker{left:87%}
+.hero-window.window-dismissed > .spider-sticker{visibility:visible}
 </style>
 </head>
 
@@ -2404,6 +2425,13 @@ a[href]:hover{font-weight:bold}
     <div class="dino-game-hint" id="dinoGameHint">SPACE / ↑ / TAP TO JUMP</div>
     <button class="dino-game-restart" id="dinoGameRestart" type="button" hidden>PLAY AGAIN</button>
   </div>
+
+  <img class="spider-sticker spider1-sticker" src="/home/spider1.png" alt="Spider 1 sticker">
+  <img class="spider-sticker spider2-sticker" src="/home/spider2.png" alt="Spider 2 sticker">
+  <img class="spider-sticker spider3-sticker" src="/home/spider3.png" alt="Spider 3 sticker">
+  <img class="spider-sticker spider4-sticker" src="/home/spider4.png" alt="Spider 4 sticker">
+  <img class="spider-sticker spider5-sticker" src="/home/spider5.png" alt="Spider 5 sticker">
+  <img class="spider-sticker spider6-sticker" src="/home/spider6.png" alt="Spider 6 sticker">
 
 </section>
 
