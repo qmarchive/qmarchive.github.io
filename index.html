@@ -1865,8 +1865,8 @@ a[href]:hover{font-weight:bold}
   50%{transform:translate(200px,-106px)}
 }
 @keyframes dinhan2Sway{
-  0%,100%{transform:translate(-165px,-136px)}
-  50%{transform:translate(-155px,-136px)}
+  0%,100%{transform:translate(-165px,-135px)}
+  50%{transform:translate(-155px,-135px)}
 }
 @keyframes dinhan3Sway{
   0%,100%{transform:translate(-20px,-109px)}
@@ -2015,6 +2015,35 @@ a[href]:hover{font-weight:bold}
   pointer-events:none;
 }
 .profile-window.window-dismissed > .kemenhaumasongdi-sticker{visibility:visible}
+
+/* V1.86 — ADDITIONAL PROFILE STICKERS */
+.profile-window > .thc-sticker,
+.profile-window > .unagi-sticker{
+  position:absolute;
+  display:block;
+  height:auto;
+  object-fit:contain;
+  border:0;
+  transform:translateX(-50%);
+  visibility:hidden;
+  pointer-events:none;
+}
+.profile-window > .thc-sticker{
+  left:50%;
+  bottom:5px;
+  z-index:1;
+  width:174.25px;
+  max-width:174.25px;
+}
+.profile-window > .unagi-sticker{
+  left:50%;
+  bottom:330px;
+  z-index:1;
+  width:123.462px;
+  max-width:123.462px;
+}
+.profile-window.window-dismissed > .thc-sticker,
+.profile-window.window-dismissed > .unagi-sticker{visibility:visible}
 
 
 /* V1.75 — PROFILE, CHANDLER AND RACHEL STATUS ADJUSTMENTS */
@@ -2188,6 +2217,16 @@ a[href]:hover{font-weight:bold}
     class="kemenhaumasongdi-sticker"
     src="/home/kemenhaumasongdi.png"
     alt="Kemenhaumasongdi sticker"
+  >
+  <img
+    class="thc-sticker"
+    src="/home/thc.png"
+    alt="THC sticker"
+  >
+  <img
+    class="unagi-sticker"
+    src="/home/unagi.gif"
+    alt="Unagi sticker"
   >
 </section>
 
